@@ -28,6 +28,8 @@ The main configuration file is stored at `$HOME/.hudiy/share/config/main_configu
 
 The configuration is stored in JSON format.
 
+The configuration can be reloaded at runtime using the `reload_main_configuration` action. Some parameters require restarting Hudiy to take effect.
+
 ## application
 
 - `handednessOfTraffic`:  
@@ -139,6 +141,12 @@ The configuration is stored in JSON format.
     - true – web cache is enabled
     - false – web cache is disabled
 
+- `webUserAgent`:  
+    Custom User-Agent string used by the WebView (widgets, overlays, applications). When empty, the default User-Agent is used. This can be useful when websites accept only specific User-Agent values.
+
+    Example:
+    - `"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"`
+
 ## appearance
 
 - `timeFormat`:  
@@ -172,10 +180,26 @@ The configuration is stored in JSON format.
     Blue color channel multiplier [%]. A value of 100 applies no change.
 
 - `gamma`:  
-    Gamma correction [%]. A value of 100 is neutral. Values above 100 lighten the midtones; values below 100 darken them.
+    Gamma correction level [%]. A value of 100 applies no change.
 
 - `contrast`:  
-    Contrast level [%]. Values above 100 increase the contrast; values below 100 make the colors flatter.
+    Contrast level [%]. A value of 100 applies no change.
+
+- `saturation`:  
+    Color saturation level [%]. A value of 100 applies no change, 0 is grayscale.
+
+- `sharpness`:  
+    Image sharpening strength [%]. A value of 0 disables sharpening.
+
+- `sharpnessRadius`:  
+    Sampling radius (in pixels) used by the sharpening filter when `sharpness` is non-zero.
+
+- `textRenderingType`:  
+    Text rendering method used for the native UI.
+
+    Possible values:
+    - "NATIVE" - uses distance-field text rendering  
+    - "FREE_TYPE" - uses FreeType glyph rendering
 
 ## theme
 
@@ -462,6 +486,9 @@ The configuration is stored in JSON format.
 - `y`:  
     The y-coordinate (top-left corner, in pixels) of the rendering surface inside the application window.
 
+- `wirelessPort`:  
+    TCP port used for wireless Android Auto connections. Default is 5000.
+
 - `fps`:  
     FPS (frames-per-second) of the video stream used for projection.
 
@@ -472,7 +499,7 @@ The configuration is stored in JSON format.
 - `useDrm`:  
     Enable/disable the use of the Android Auto codec that supports rendering via DRM (Direct Rendering Manager).
 
-    *Note: Not available on Raspberry Pi Zero 2, 3A+, 3B and 3B+.*
+    *Note: Not available on Raspberry Pi Zero 2W, 3A+, 3B and 3B+.*
 
 
     Possible values:
@@ -502,6 +529,86 @@ The configuration is stored in JSON format.
     Possible values:
     - true – Use flat video buffering.
     - false – Use standard video buffering and allow the decoder to control buffer depth.
+
+### cluster/auxiliary
+
+- `enabled`:  
+    Enables or disables the display.
+
+    Possible values:
+    - true – display is enabled  
+    - false – display is disabled
+
+- `width`:  
+    Width of the rendering surface for the display.
+
+- `height`:  
+    Height of the rendering surface for the display.
+
+- `x`:  
+    The x-coordinate (top-left corner, in pixels) of the rendering surface inside the application window.
+
+- `y`:  
+    The y-coordinate (top-left corner, in pixels) of the rendering surface inside the application window.
+
+- `resolution`:  
+    Resolution of the video stream used for projection.
+
+    Possible values:
+    - "480p"
+    - "720p"
+    - "1080p"
+    - "2k" - **Experimental. Available only when `useDrm` is set to true.**
+    - "4k" - **Experimental. Available only when `useDrm` is set to true.**
+
+- `fps`:  
+    FPS (frames-per-second) of the video stream used for projection.
+
+    Possible values:
+    - "30"
+    - "60"
+
+- `dpi`:  
+    Scale of the interface. A higher value increases the size of the interface.
+
+- `widthMargin`:  
+    Horizontal margins of the video stream used for projection that will be subtracted from the total resolution.  
+    Left margin = `widthMargin / 2`, right margin = `widthMargin / 2`.
+
+- `heightMargin`:  
+    Vertical margins of the video stream used for projection that will be subtracted from the total resolution.  
+    Top margin = `heightMargin / 2`, bottom margin = `heightMargin / 2`.
+
+- `roundedCorners`:  
+    Enables or disables rounded corners of the rendering surface.
+
+    *Note: Available only when using the `direct` or `static_composition` renderer.*
+
+    Possible values:
+    - true – rounded corners are enabled  
+    - false – rounded corners are disabled
+
+- `inputPassthrough`:  
+    Enables or disables passing touch and mouse events through the rendering surface to the elements underneath.
+
+    Possible values:
+    - true – input events pass through  
+    - false – input events are blocked by the rendering surface
+
+- `contentInsets`:  
+    Margins (in pixels) inside the display for UI elements while the map is still drawn underneath.
+
+    - `top`:  
+        Top margin [px].
+
+    - `bottom`:  
+        Bottom margin [px].
+
+    - `left`:  
+        Left margin [px].
+
+    - `right`:  
+        Right margin [px].
 
 ## hotspot
 
@@ -741,6 +848,13 @@ Each preset includes a name and values for each frequency band:
 - `stereoThreshold`:  
     The minimum signal strength (RMS) threshold required for stereo mode. A value of 0 forces mono mode.
 
+- `showSignalQuality`:  
+    Shows or hides the signal quality icon on the FM radio player.
+
+    Possible values:
+    - true – signal quality icon is shown  
+    - false – signal quality icon is hidden
+
 - `presets`:  
     An array of objects with favorite radio stations.
     - `name`:  
@@ -765,6 +879,16 @@ Each preset includes a name and values for each frequency band:
 
 - `videoHeight`:  
     Sets the height of the video resolution requested from the autobox dongle. A value of 0 will request the rendering surface dimensions. The user is responsible for requesting a resolution that matches the aspect ratio, as Hudiy does not perform any scaling.
+
+- `screenWidth`:  
+    Screen width [mm] reported to the dongle. Used to control UI size and layout rather than matching the physical screen dimensions (a higher value results in a smaller UI). The user is responsible for requesting dimensions that match the screen resolution. 0 uses the dongle default.
+
+    Example: `screenWidth = (width / PPI) * 25.4` (25.4 is inch -> mm; for 800x480 at 130 PPI: 155 mm).
+
+- `screenHeight`:  
+    Screen height [mm] reported to the dongle. Used together with `screenWidth` to control UI size and layout. 0 uses the dongle default.
+
+    Example: `screenHeight = (height / PPI) * 25.4` (25.4 is inch -> mm; for 800x480 at 130 PPI: 93 mm).
 
 - `x`:  
     The x-coordinate (top-left corner, in pixels) of the rendering surface inside the application window.
@@ -845,6 +969,95 @@ Each preset includes a name and values for each frequency band:
 
 - `mediaDelay`:  
     Audio stream delay [ms] set on the dongle. A lower value reduces latency (audio buffer) but may cause audio glitches. A higher value increases latency (audio buffer) but stabilizes audio playback.
+
+- `upsampling`:  
+    Enables or disables 48 kHz audio output on the dongle instead of 44.1 kHz.
+
+    Possible values:
+    - true – 48 kHz audio output  
+    - false – 44.1 kHz audio output
+
+### cluster
+
+- `enabled`:  
+    Enables or disables the cluster display.
+
+    Possible values:
+    - true – cluster display is enabled  
+    - false – cluster display is disabled
+
+- `width`:  
+    Width of the rendering surface for the cluster projection.
+
+- `height`:  
+    Height of the rendering surface for the cluster projection.
+
+- `screenWidth`:  
+    Screen width [mm] reported to the dongle. Used to control UI size and layout rather than matching the physical screen dimensions (a higher value results in a smaller UI). The user is responsible for requesting dimensions that match the screen resolution. 0 uses the dongle default.
+
+    Example: `screenWidth = (width / PPI) * 25.4` (25.4 is inch -> mm).
+
+    *Note: When `screenWidth` is set, `safeArea` should also be configured.*
+
+- `screenHeight`:  
+    Screen height [mm] reported to the dongle. Used together with `screenWidth` to control UI size and layout. 0 uses the dongle default.
+
+    Example: `screenHeight = (height / PPI) * 25.4` (25.4 is inch -> mm).
+
+    *Note: When `screenHeight` is set, `safeArea` should also be configured.*
+
+- `x`:  
+    The x-coordinate (top-left corner, in pixels) of the rendering surface inside the application window.
+
+- `y`:  
+    The y-coordinate (top-left corner, in pixels) of the rendering surface inside the application window.
+
+- `fps`:  
+    FPS (frames-per-second) of the video stream used for projection.
+
+    Possible values:
+    - "30"
+    - "60"
+
+- `roundedCorners`:  
+    Enables or disables rounded corners of the rendering surface.
+
+    *Note: Available only when using the `direct` or `static_composition` renderer.*
+
+    Possible values:
+    - true – rounded corners are enabled  
+    - false – rounded corners are disabled
+
+- `inputPassthrough`:  
+    Enables or disables passing touch and mouse events through the rendering surface to the elements underneath.
+
+    Possible values:
+    - true – input events pass through  
+    - false – input events are blocked by the rendering surface
+
+- `safeArea`:  
+    Safe area rectangle (in pixels, relative to the top-left corner of the cluster display) for UI elements.
+
+    *Note: When `screenWidth` and `screenHeight` are set, `safeArea` should also be configured, otherwise navigation cards may not be positioned properly.*
+
+    - `width`:  
+        Width of the safe area [px]. A value of 0 uses `cluster.width`.
+
+    - `height`:  
+        Height of the safe area [px]. A value of 0 uses `cluster.height`.
+
+    - `x`:  
+        The x-coordinate (top-left corner, in pixels) of the safe area inside the cluster display.
+
+    - `y`:  
+        The y-coordinate (top-left corner, in pixels) of the safe area inside the cluster display.
+
+    - `drawOutside`:  
+        Allows drawing the map outside the safe area.
+
+        Possible values:
+        - true – map is drawn outside the safe area  
+        - false – rendering is restricted to the safe area
 
 ## obd
 

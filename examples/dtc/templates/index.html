@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>DTC</title>
+    <link rel="preload" href="/static/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <button id="cornerBtn" class="corner-btn" type="button">
+        <svg id="closeIcon" viewBox="0 0 24 24">
+            <path
+                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+        </svg>
+        <svg id="backIcon" class="hidden" viewBox="0 0 24 24">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+        </svg>
+    </button>
+
+    <div id="listView" class="view active">
+        <div class="list-wrap">
+            <div id="dtcList" class="dtc-list">
+                <div id="dtcListContent" class="dtc-list-content"></div>
+            </div>
+
+            <div id="listScroll" class="scroll-buttons hidden">
+                <button id="listScrollUp" class="scroll-btn" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+                    </svg>
+                </button>
+                <button id="listScrollDown" class="scroll-btn" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="buttons-column">
+            <button id="refreshBtn" class="side-btn" type="button">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                </svg>
+                <span>Refresh</span>
+            </button>
+
+            <button id="clearBtn" class="side-btn" type="button">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                </svg>
+                <span id="clearLabel">Clear</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="detailView" class="view">
+        <div class="detail-title">
+            <span id="detailCode" class="detail-code"></span>
+            <span class="detail-sep">&bull;</span>
+            <span class="detail-name scroll-text"><span id="detailName"></span></span>
+        </div>
+
+        <div class="detail-wrap">
+            <div id="detailBody" class="detail-body">
+                <div>
+                    <p id="detailDescription" class="detail-description"></p>
+                </div>
+            </div>
+
+            <div id="detailScroll" class="scroll-buttons hidden">
+                <button id="detailScrollUp" class="scroll-btn" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+                    </svg>
+                </button>
+                <button id="detailScrollDown" class="scroll-btn" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmPopup" class="popup-overlay hidden">
+        <div class="confirm-box">
+            <div class="confirm-label">Are you sure?</div>
+            <div class="confirm-buttons">
+                <button id="confirmYes" class="confirm-btn" type="button">Yes</button>
+                <button id="confirmNo" class="confirm-btn" type="button">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

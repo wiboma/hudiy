@@ -1,0 +1,569 @@
+{
+    "application" : {
+        "handednessOfTraffic" : "LEFT",
+        "defaultAction" : "",
+        "showDashboardsIcon" : true,
+        "showMenuIcon" : true,
+        "touchscreen" : true,
+        "showCursor" : false,
+        "width" : 1024,
+        "height" : 600,
+        "x" : 1280,
+        "y" : 0,
+        "splitWithProjections" : false,
+        "windowWidth" : 2304,
+        "windowHeight" : 600,
+        "handleKeyboardEvents" : true,
+        "translationFile" : "",
+        "framelessWindow" : true,
+        "rotation" : "NORMAL",
+        "activeBoundaries" : true,
+        "useWebCache" : true,
+        "webUserAgent" : ""
+    },
+    "appearance" : {
+        "timeFormat" : "24h",
+        "showClock" : true,
+        "fonts" : [
+
+        ],
+        "bottomBarHeight" : 100,
+        "r" : 100,
+        "g" : 100,
+        "b" : 100,
+        "gamma" : 100,
+        "contrast" : 100,
+        "saturation" : 100,
+        "sharpness" : 0,
+        "sharpnessRadius" : 1,
+        "textRenderingType" : "NATIVE"
+    },
+    "theme" : {
+        "darkThemeEnabled" : true,
+        "availableColors" : [
+            "#769CDF",
+            "#862272",
+            "#DADFBB",
+            "#F78500",
+            "#E1D648",
+            "#3AED6F",
+            "#E02129",
+            "#4AD155"
+        ],
+        "dark" : {
+            "sourceColor" : "#F78500",
+            "contrastLevel" : 0,
+            "backgroundsMap" : {
+
+            },
+            "defaultBackground" : "",
+            "backgroundOpacity" : 100,
+            "opacity" : 100,
+            "colorOverwrite" : {
+
+            }
+        },
+        "light" : {
+            "sourceColor" : "#F78500",
+            "contrastLevel" : 0,
+            "backgroundsMap" : {
+
+            },
+            "defaultBackground" : "",
+            "backgroundOpacity" : 100,
+            "opacity" : 100,
+            "colorOverwrite" : {
+
+            }
+        }
+    },
+    "sound" : {
+        "startupSoundFile" : "",
+        "notificationSoundFile" : "",
+        "volumeSinkName" : "",
+        "playbackSinkName" : "",
+        "sourceName" : "",
+        "sourceMaxVolume" : 100,
+        "sinkMaxVolume" : 100,
+        "outputVolumeStep" : 5,
+        "inputVolumeStep" : 5,
+        "subwooferBalanceStep" : 5,
+        "balanceStep" : 5,
+        "fadeStep" : 5,
+        "subwooferBalance" : 0,
+        "fade" : 0,
+        "balance" : 0,
+        "storageMusicAutoplay" : false,
+        "fmRadioAutoplay" : false,
+        "dabRadioAutoplay" : false,
+        "cdAudioAutoplay" : false,
+        "subwooferBalanceAsVolume" : true,
+        "ringtoneFile" : "",
+        "defaultMediaPath" : ""
+    },
+    "androidAuto" : {
+        "speechAudio" : true,
+        "mediaAudio" : true,
+        "resolution" : "720p",
+        "bluetoothAddress" : "",
+        "autostart" : true,
+        "fps" : "60",
+        "dpi" : 140,
+        "widthMargin" : 256,
+        "heightMargin" : 120,
+        "width" : 1024,
+        "height" : 600,
+        "x" : 1280,
+        "y" : 0,
+        "wirelessPort" : 5000,
+        "gpsDataSource" : "GPSD",
+        "useDrm" : false,
+        "useFlatVideoBuffering" : false,
+        "dayNightMode" : "COMMON",
+        "cluster" : {
+            "enabled" : true,
+            "width" : 800,
+            "height" : 480,
+            "x" : 240,
+            "y" : 0,
+            "resolution" : "480p",
+            "fps" : "30",
+            "dpi" : 110,
+            "widthMargin" : 0,
+            "heightMargin" : 0,
+            "roundedCorners" : false,
+            "inputPassthrough" : false,
+            "contentInsets" : {
+                "top" : 44,
+                "bottom" : 48,
+                "left" : 200,
+                "right" : 200
+            }
+        },
+        "auxiliary" : {
+            "enabled" : false,
+            "width" : 0,
+            "height" : 0,
+            "x" : 0,
+            "y" : 0,
+            "resolution" : "480p",
+            "fps" : "30",
+            "dpi" : 160,
+            "widthMargin" : 0,
+            "heightMargin" : 0,
+            "roundedCorners" : false,
+            "inputPassthrough" : false,
+            "contentInsets" : {
+                "top" : 0,
+                "bottom" : 0,
+                "left" : 0,
+                "right" : 0
+            }
+        }
+    },
+    "hotspot" : {
+        "enabled" : true,
+        "hardwareAddress" : "",
+        "ipAddress" : "192.168.12.1",
+        "passphrase" : "1234567890",
+        "ssid" : "Hudiy",
+        "bandwidth" : "A",
+        "channelConfigurationType" : "AUTO",
+        "channelBandwidth" : "40MHz",
+        "channel" : 36
+    },
+    "equalizer" : {
+        "enabled" : true,
+        "bassBoostFrequency" : 80,
+        "bassBoostGain" : 0,
+        "trebleBoostFrequency" : 9000,
+        "trebleBoostGain" : 0,
+        "step" : 0.25,
+        "minValue" : -10,
+        "maxValue" : 15,
+        "band25" : 0,
+        "band40" : 0,
+        "band63" : 0,
+        "band100" : 0,
+        "band160" : 0,
+        "band250" : 0,
+        "band400" : 0,
+        "band630" : 0,
+        "band1000" : 0,
+        "band1600" : 0,
+        "band2500" : 0,
+        "band4000" : 0,
+        "band6300" : 0,
+        "band10000" : 0,
+        "band16000" : 0,
+        "presets" : [
+            {
+                "name" : "Flat",
+                "band25" : 0,
+                "band40" : 0,
+                "band63" : 0,
+                "band100" : 0,
+                "band160" : 0,
+                "band250" : 0,
+                "band400" : 0,
+                "band630" : 0,
+                "band1000" : 0,
+                "band1600" : 0,
+                "band2500" : 0,
+                "band4000" : 0,
+                "band6300" : 0,
+                "band10000" : 0,
+                "band16000" : 0
+            },
+            {
+                "name" : "Pop",
+                "band25" : 0,
+                "band40" : 2,
+                "band63" : 4,
+                "band100" : 4,
+                "band160" : 2,
+                "band250" : -1,
+                "band400" : -2,
+                "band630" : -1,
+                "band1000" : 1,
+                "band1600" : 2,
+                "band2500" : 2,
+                "band4000" : 3,
+                "band6300" : 3,
+                "band10000" : 2,
+                "band16000" : 1
+            },
+            {
+                "name" : "Rock",
+                "band25" : 0,
+                "band40" : 3,
+                "band63" : 5,
+                "band100" : 4,
+                "band160" : 2,
+                "band250" : -1,
+                "band400" : -3,
+                "band630" : -4,
+                "band1000" : -2,
+                "band1600" : 0,
+                "band2500" : 2,
+                "band4000" : 4,
+                "band6300" : 5,
+                "band10000" : 4,
+                "band16000" : 2
+            },
+            {
+                "name" : "Jazz",
+                "band25" : 0,
+                "band40" : 1,
+                "band63" : 2,
+                "band100" : 3,
+                "band160" : 4,
+                "band250" : 3,
+                "band400" : 1,
+                "band630" : 0,
+                "band1000" : -1,
+                "band1600" : -1,
+                "band2500" : 0,
+                "band4000" : 1,
+                "band6300" : 2,
+                "band10000" : 2,
+                "band16000" : 1
+            },
+            {
+                "name" : "Classical",
+                "band25" : 0,
+                "band40" : 0,
+                "band63" : 0,
+                "band100" : 0,
+                "band160" : 0,
+                "band250" : 0,
+                "band400" : -1,
+                "band630" : -1,
+                "band1000" : 0,
+                "band1600" : 0,
+                "band2500" : 1,
+                "band4000" : 1,
+                "band6300" : 2,
+                "band10000" : 3,
+                "band16000" : 2
+            }
+        ]
+    },
+    "notificatons" : {
+        "outputVolumeToast" : true,
+        "inputVolumeToast" : true,
+        "nowPlaying" : true,
+        "notificationDuration" : 8000,
+        "toastDuration" : 2000,
+        "phoneNotifications" : true,
+        "iOSIgnoredAppIds" : [
+            "com.apple.mobilephone",
+            "com.apple.facetime"
+        ]
+    },
+    "fmRadio" : {
+        "bandwidth" : "EU",
+        "squelchLevel" : 140,
+        "squelchLimit" : 10,
+        "rdsEnabled" : true,
+        "autoGain" : true,
+        "gain" : 0,
+        "stereoThreshold" : 0,
+        "showSignalQuality" : true,
+        "presets" : [
+
+        ]
+    },
+    "autobox" : {
+        "dpi" : 160,
+        "width" : 1024,
+        "height" : 600,
+        "videoWidth" : 0,
+        "videoHeight" : 0,
+        "screenWidth" : 226,
+        "screenHeight" : 133,
+        "x" : 1280,
+        "y" : 0,
+        "oemName" : "Hudiy",
+        "autoWirelessConnection" : true,
+        "allowedDevices" : [
+            {
+                "vendorId" : 4884,
+                "productId" : 5408
+            },
+            {
+                "vendorId" : 4884,
+                "productId" : 5409
+            }
+        ],
+        "bandwidth" : "AUTO",
+        "fps" : "30",
+        "enumerateUsb" : true,
+        "captureAudioOutput" : true,
+        "dayNightMode" : "COMMON",
+        "navigationUnits" : "METRIC",
+        "maneuverMininalDisplayTimeMs" : 500,
+        "mediaDelay" : 300,
+        "upsampling" : false,
+        "cluster" : {
+            "enabled" : true,
+            "width" : 800,
+            "height" : 480,
+            "screenWidth" : 200,
+            "screenHeight" : 120,
+            "x" : 240,
+            "y" : 0,
+            "fps" : "30",
+            "roundedCorners" : false,
+            "inputPassthrough" : false,
+            "safeArea" : {
+                "width" : 400,
+                "height" : 388,
+                "x" : 200,
+                "y" : 44,
+                "drawOutside" : true
+            }
+        }
+    },
+    "obd" : {
+        "deviceType" : "NONE",
+        "serialDescriptor" : "",
+        "baudrate" : 115200,
+        "rfcommAddress" : "",
+        "rfcommChannel" : 1,
+        "maxInvalidResponseCount" : 20,
+        "startupSequence" : [
+            "ATZ",
+            "ATE0",
+            "ATS0",
+            "ATL0",
+            "ATH0",
+            "ATSP0"
+        ]
+    },
+    "api" : {
+        "tcpEndpointPort" : 44405,
+        "webSocketEndpointPort" : 44406
+    },
+    "reverseCamera" : {
+        "width" : 0,
+        "height" : 0,
+        "x" : 0,
+        "y" : 0,
+        "pipeline" : "v4l2src device=/dev/video0 ! videoconvert ! video/x-raw,format=RGBA,width=640,height=480 ! glupload ! qml6glsink name=video-sink"
+    },
+    "bluetooth" : {
+        "adapterHardwareAddress" : "",
+        "registerDummyHfpProfile" : false,
+        "registerDummyA2DPProfile" : false,
+        "useIOSTimeSynchronizer" : false
+    },
+    "aux" : {
+        "auxSourceName" : "",
+        "auxCardPortName" : "",
+        "microphoneCardPortName" : ""
+    },
+    "dabRadio" : {
+        "presets" : [
+
+        ],
+        "ensembles" : [
+            {
+                "frequency" : 174928000,
+                "name" : "5A"
+            },
+            {
+                "frequency" : 176640000,
+                "name" : "5B"
+            },
+            {
+                "frequency" : 178352000,
+                "name" : "5C"
+            },
+            {
+                "frequency" : 180064000,
+                "name" : "5D"
+            },
+            {
+                "frequency" : 181936000,
+                "name" : "6A"
+            },
+            {
+                "frequency" : 183648000,
+                "name" : "6B"
+            },
+            {
+                "frequency" : 185360000,
+                "name" : "6C"
+            },
+            {
+                "frequency" : 187072000,
+                "name" : "6D"
+            },
+            {
+                "frequency" : 188928000,
+                "name" : "7A"
+            },
+            {
+                "frequency" : 190640000,
+                "name" : "7B"
+            },
+            {
+                "frequency" : 192352000,
+                "name" : "7C"
+            },
+            {
+                "frequency" : 194064000,
+                "name" : "7D"
+            },
+            {
+                "frequency" : 195936000,
+                "name" : "8A"
+            },
+            {
+                "frequency" : 197648000,
+                "name" : "8B"
+            },
+            {
+                "frequency" : 199360000,
+                "name" : "8C"
+            },
+            {
+                "frequency" : 201072000,
+                "name" : "8D"
+            },
+            {
+                "frequency" : 202928000,
+                "name" : "9A"
+            },
+            {
+                "frequency" : 204640000,
+                "name" : "9B"
+            },
+            {
+                "frequency" : 206352000,
+                "name" : "9C"
+            },
+            {
+                "frequency" : 208064000,
+                "name" : "9D"
+            },
+            {
+                "frequency" : 209936000,
+                "name" : "10A"
+            },
+            {
+                "frequency" : 211648000,
+                "name" : "10B"
+            },
+            {
+                "frequency" : 213360000,
+                "name" : "10C"
+            },
+            {
+                "frequency" : 215072000,
+                "name" : "10D"
+            },
+            {
+                "frequency" : 216928000,
+                "name" : "11A"
+            },
+            {
+                "frequency" : 218640000,
+                "name" : "11B"
+            },
+            {
+                "frequency" : 220352000,
+                "name" : "11C"
+            },
+            {
+                "frequency" : 222064000,
+                "name" : "11D"
+            },
+            {
+                "frequency" : 223936000,
+                "name" : "12A"
+            },
+            {
+                "frequency" : 225648000,
+                "name" : "12B"
+            },
+            {
+                "frequency" : 227360000,
+                "name" : "12C"
+            },
+            {
+                "frequency" : 229072000,
+                "name" : "12D"
+            },
+            {
+                "frequency" : 230784000,
+                "name" : "13A"
+            },
+            {
+                "frequency" : 232496000,
+                "name" : "13B"
+            },
+            {
+                "frequency" : 234208000,
+                "name" : "13C"
+            },
+            {
+                "frequency" : 235776000,
+                "name" : "13D"
+            },
+            {
+                "frequency" : 237488000,
+                "name" : "13E"
+            },
+            {
+                "frequency" : 239200000,
+                "name" : "13F"
+            }
+        ],
+        "playbackControlMode" : "STATIONS",
+        "followService" : true,
+        "autoGain" : true,
+        "gain" : 0
+    }
+}

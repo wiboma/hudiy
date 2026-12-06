@@ -1,0 +1,65 @@
+{
+    "overlays" : [
+        {
+            "identifier" : "cluster",
+            "action" : "",
+            "width" : 1280,
+            "height" : 480,
+            "x" : 0,
+            "y" : 0,
+            "visibility" : "ALWAYS",
+            "url" : "file:///home/pi/hudiy/examples/cluster/cluster.html",
+            "controlAudioFocus" : false,
+            "audioStreamCategory" : "NONE",
+            "visibleOnActions" : [
+
+            ],
+            "staticPosition" : true
+        },
+        {
+            "identifier" : "cluster2",
+            "action" : "",
+            "width" : 1280,
+            "height" : 480,
+            "x" : 0,
+            "y" : 0,
+            "visibility" : "NONE",
+            "url" : "file:///home/pi/hudiy/examples/cluster/cluster2.html",
+            "controlAudioFocus" : false,
+            "audioStreamCategory" : "NONE",
+            "visibleOnActions" : [
+
+            ],
+            "staticPosition" : true
+        },
+        {
+            "identifier" : "cluster3",
+            "action" : "",
+            "width" : 1280,
+            "height" : 480,
+            "x" : 0,
+            "y" : 0,
+            "visibility" : "NONE",
+            "url" : "file:///home/pi/hudiy/examples/cluster/cluster3.html",
+            "controlAudioFocus" : false,
+            "audioStreamCategory" : "NONE",
+            "visibleOnActions" : [
+
+            ],
+            "staticPosition" : true
+        }
+    ],
+    "navigationOverlayPosition" : {
+        "x" : 0,
+        "y" : 0
+    },
+    "volumeOverlayPosition" : {
+        "x" : 0,
+        "y" : 0
+    },
+    "navigationOverlayVisibility" : "NONE",
+    "volumeOverlayVisibility" : "NONE",
+    "navigationOverlayOpacity" : 100,
+    "xStep" : 20,
+    "yStep" : 10
+}

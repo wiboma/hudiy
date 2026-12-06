@@ -56,8 +56,11 @@
     - [Web](#web)
     - [Audio CD](#audio-cd)
 - [Android Auto projection](#android-auto-projection)
-  - [Multi-touch](#multi-touch)
+  - [Multi-touch](#android-auto-multi-touch)
+  - [Cluster projection](#android-auto-cluster-projection)
 - [CarPlay projection](#carplay-projection)
+  - [Multi-touch](#carplay-multi-touch)
+  - [Cluster projection](#carplay-cluster-projection)
 - [Reverse camera](#reverse-camera)
 - [Updating](#updating)
 - [Multiple screens](#multiple-screens)
@@ -123,11 +126,12 @@ Hudiy is advanced software designed to help you build and expand your own custom
 - Multimedia
   - Audio file player
   - FM Radio with RDS via RTL-SDR
-  - DAB Radio
+  - DAB Radio via RTL-SDR
   - AUX
   - CarPlay
   - Android Auto
   - Bluetooth music
+  - Audio CD
 - Vehicle Data
   - Navigation maneuvers
   - Media metadata
@@ -156,6 +160,8 @@ Hudiy supports extensive customization including:
 - Exposing the `hudiy` JavaScript object to user-created HTML/JavaScript elements to enable even deeper integration with the application
 - Providing an API for external systems to retrieve data, perform actions, and integrate with application features
 
+You can create custom elements using HTML/JavaScript with any content (e.g. with a custom backend that reads CAN bus or raw sensor data) and display them as overlays, widgets or applications.
+
 ## Supported platforms
 
 Currently, Hudiy supports the **x86_64** platform and selected **Raspberry Pi**, **Radxa**, and **Orange Pi** models. For each of these platforms, we have prepared detailed descriptions in dedicated documents:
@@ -183,10 +189,12 @@ The main configuration documentation is located in the [Main Configuration](main
 The configuration for applications menu, applications, shortcuts, dashboards and overlays can be found in separate chapters of this document:
 
 - [Applications menu configuration](#applications-menu-configuration)
-- [Applications onfiguration](#applications-configuration)
+- [Applications configuration](#applications-configuration)
 - [Shortcuts configuration](#shortcuts-configuration)
 - [Dashboards configuration](#dashboards-configuration)
 - [Overlays configuration](#overlays-configuration)
+
+Configuration files can be reloaded at runtime using the corresponding [actions](#actions).
 
 ## Interface
 
@@ -231,6 +239,16 @@ Supported Key Bindings:
 
 <br>
 
+![Main screen](images/screenshot64.png)
+
+![Main screen](images/screenshot68.png)
+
+![Main screen](images/screenshot70.png)
+
+![Main screen](images/screenshot69.png)
+
+![Main screen](images/screenshot71.png)
+
 ![Main screen](images/screenshot1.png)
 
 ![Main screen](images/screenshot48.png)
@@ -265,7 +283,7 @@ Supported Key Bindings:
 
 ![Main screen](images/screenshot23.png)
 
-![Main screen](images/screenshot32.png)
+![Main screen](images/screenshot73.png)
 
 ## Theming
 
@@ -298,7 +316,7 @@ Individual colors can be overridden in the [Main Configuration – Theme](main_c
 
 ### Calibration
 
-Hudiy provides global color calibration (RGB, gamma, contrast) for all rendering surfaces to improve display color accuracy. 
+Hudiy provides global color calibration (RGB, gamma, contrast, saturation) for all rendering surfaces to improve display color accuracy. 
 
 ![Main screen](images/screenshot59.png)
 ![Main screen](images/screenshot60.png)
@@ -471,6 +489,15 @@ Hudiy includes the following predefined actions:
 - **resume_autobox_projection**:  
   Resume projection from the Autobox (CarPlay) device
 
+- **suspend_autobox_projection**:  
+  Suspend projection from the Autobox (CarPlay) device
+
+- **resume_autobox_cluster_projection**:  
+  Resume cluster projection from the Autobox (CarPlay) device
+
+- **suspend_autobox_cluster_projection**:  
+  Suspend cluster projection from the Autobox (CarPlay) device
+
 - **about_autobox_device**:  
   Display a menu with details about the Autobox device
 
@@ -479,6 +506,21 @@ Hudiy includes the following predefined actions:
 
 - **resume_android_auto_projection**:  
   Resume Android Auto projection
+
+- **suspend_android_auto_projection**:  
+  Suspend Android Auto projection
+
+- **resume_android_auto_cluster_projection**:  
+  Resume Android Auto cluster projection
+
+- **suspend_android_auto_cluster_projection**:  
+  Suspend Android Auto cluster projection
+
+- **resume_android_auto_auxiliary_projection**:  
+  Resume Android Auto auxiliary projection
+
+- **suspend_android_auto_auxiliary_projection**:  
+  Suspend Android Auto auxiliary projection
 
 - **android_auto_player**:  
   Display the Android Auto player menu
@@ -504,6 +546,9 @@ Hudiy includes the following predefined actions:
 - **pairing_menu**:  
   Display the Bluetooth pairing menu
 
+- **phone_notifications**:  
+  Display the list of phone notifications
+
 - **show_reverse_camera**:  
   Display the reverse camera feed
 
@@ -524,6 +569,24 @@ Hudiy includes the following predefined actions:
 
 - **go_forward_on_web_view_application**:  
   Triggers a browser-like forward navigation on the currently visible web application
+
+- **reload_dashboards**:  
+  Reloads `dashboards.json`
+
+- **reload_overlays**:  
+  Reloads `overlays.json`
+
+- **reload_applications**:  
+  Reloads `applications.json` and `applications_menu.json`
+
+- **reload_shortcuts**:  
+  Reloads `shortcuts.json`
+
+- **reload_keyboard**:  
+  Reloads `keyboard.json`
+
+- **reload_main_configuration**:  
+  Reloads runtime-adjustable settings from `main_configuration.json`
 
 ### Backgrounds
 
@@ -552,21 +615,7 @@ Both endpoints use [Protocol Buffers](https://protobuf.dev/) for communication p
 
 ### Features
 
-- Exchanging metadata for now playing media, navigation maneuvers, projection status (Android Auto, CarPlay), and phone data (voice calls, battery level, signal strength)
-- Controlling the reverse camera
-- Displaying custom status icons
-- Displaying custom notifications
-- Displaying custom toast messages
-- Controlling audio focus
-- Injecting keystrokes
-- Injecting cover art
-- Switching between dark and light themes
-- Controlling overlay visibility
-- Registering and dispatching actions
-- Switching equalizer presets
-- Querying ELM327 OBD-II device
-
-For more details about the protocol, please check the [Api](api/Api.proto) definition.
+For more details about the features and protocol, please check the [Api](api/Api.proto) definition.
 
 Configuration options for the Api are described in [Main Configuration - Api](main_configuration.md#api) documentation.
 
@@ -587,7 +636,7 @@ Each menu item has a configurable label, icon, category, and associated action.
 
 ### Applications Menu configuration
 
-The configuration of the applications menu is stored in $HOME/.hudiy/share/config/applications_menu.json.
+The configuration of the applications menu is stored in $HOME/.hudiy/share/config/applications_menu.json. It can be reloaded at runtime using the `reload_applications` action.
 
 It contains two arrays: `categories` and `items`.
 
@@ -635,7 +684,7 @@ The available space on the bottom bar can be used for shortcuts, but it is limit
 
 ### Shortcuts configuration
 
-The configuration of the shortcuts is stored in $HOME/.hudiy/share/config/shortcuts.json.
+The configuration of the shortcuts is stored in $HOME/.hudiy/share/config/shortcuts.json. It can be reloaded at runtime using the `reload_shortcuts` action.
 
 It contains `shortcuts` array with objects of following structure:
 
@@ -660,11 +709,13 @@ Additionally, Hudiy integrates with the [Media Session API](https://developer.mo
 
 ![YouTube Music](images/screenshot12.png)
 <br><br>
+![Main screen](images/screenshot75.png)
+<br><br>
 ![Main screen](images/screenshot13.png)
 
 All browsing data like cache and storage are located in $HOME/.hudiy/cache/web and $HOME/.hudiy/storage/web directories.
 
-*Note: DRM support plugins are not included with Hudiy, are untested, and must be configured manually by the user.*
+*Note: DRM (Digital Rights Management) support plugins are not included with Hudiy, are untested, and must be manually installed by the user.*
 
 ### Input events
 
@@ -680,6 +731,8 @@ Possible input events:
 - Scroll right
 - Move focus left (reserved only for applications)
 - Move focus right (reserved only for applications)
+- Move focus up (reserved only for applications)
+- Move focus down (reserved only for applications)
 - Go back (reserved only for applications)
 
 #### Input focus
@@ -799,6 +852,30 @@ The input focus remains on the current input scope even after switching to touch
 
 **Return value:**  
 *None*
+
+#### `hudiy.onGoUp`
+
+**Type:** `function`  
+**Description:**  
+*Callback invoked when the user attempts to navigate up within the web view. Available only for custom applications.*
+
+**Parameters:**  
+*None*
+
+**Return value:**  
+*Boolean. `true` when the application utilized the event, `false` when the application didn’t utilize the event (then focus can move to the native UI, e.g., an active notification).*
+
+#### `hudiy.onGoDown`
+
+**Type:** `function`  
+**Description:**  
+*Callback invoked when the user attempts to navigate down within the web view. Available only for custom applications.*
+
+**Parameters:**  
+*None*
+
+**Return value:**  
+*Boolean. `true` when the application utilized the event, `false` when the application didn’t utilize the event (then focus moves to the bottom bar if it is visible).*
 
 #### `hudiy.onGoBack`
 
@@ -979,7 +1056,7 @@ You can also load a link to any web page, such as YouTube Music, and use it as a
 
 ### Applications configuration
 
-The configuration of the applications is stored in $HOME/.hudiy/share/config/applications.json.
+The configuration of the applications is stored in $HOME/.hudiy/share/config/applications.json. It can be reloaded at runtime using the `reload_applications` action.
 
 It contains `applications` array with objects of following structure:
 
@@ -1004,8 +1081,14 @@ Type of audio played from the loaded HTML content. The audio type determines how
   - `"COMMUNICATION"`
   - `"NOTIFICATION"`
 
-- `zoomFactor`
+- `zoomFactor`  
 Zoom factor for the web view. Accepted values are within the range from 0.25 to 5.0. The default factor is 1.0 (no zoom). This can be useful to enlarge interface elements on the displayed page.
+
+- `fullscreen`  
+Boolean value. A value of `true` displays the application in fullscreen mode (across the entire area available for the native UI). A value of `false` displays the application in the native UI area above the bottom bar.
+
+- `enableVirtualKeyboard`  
+Boolean value. A value of `true` allows the virtual keyboard to appear when a text input field is focused in the web application. A value of `false` disables the virtual keyboard for this application.
 
 ## Dashboards
 
@@ -1064,7 +1147,7 @@ Widgets visible on the dashboard have two width options (narrow and wide) and th
 
 ### Dashboards configuration
 
-The configuration of the dashboards is stored in $HOME/.hudiy/share/config/dashboards.json.
+The configuration of the dashboards is stored in $HOME/.hudiy/share/config/dashboards.json. It can be reloaded at runtime using the `reload_dashboards` action.
 
 It contains `dashboards` array with objects of following structure:
 
@@ -1088,11 +1171,11 @@ Array of objects that define the widgets displayed on the dashboard. The widgets
     - `"PLACEHOLDER"` - An empty space that can be useful for custom arrangement of widgets. It cannot receive input focus.
     - `"WEB"` - Web view that loads the given URL and can receive input focus.
     - `"WEB_STATIC"` - Web view that loads the given URL and can't receive input focus.
-    - `"DATE_TIME"` - Built-in widget that displays the date and time.
-    - `"NOW_PLAYING"` - Built-in widget that displays the metadata of the currently playing media.
-    - `"PHONE"` - Built-in widget that displays the name of the connected phone and provides quick access to the dial pad, contact list, and call history.
-    - `"NAVIGATION"` - Built-in widget that displays details of the current navigation maneuver from Android Auto or Autobox.
-    - `"ANALOG_CLOCK"` - Built-in widget that displays analog clock.
+    - `"DATE_TIME"` - Built-in widget that displays the date and time. Supported sizes: `SMALL_NARROW`.
+    - `"NOW_PLAYING"` - Built-in widget that displays the metadata of the currently playing media. Supported sizes: `MEDIUM_NARROW`, `LARGE_NARROW`, `SMALL_WIDE`, `MEDIUM_WIDE`, `LARGE_WIDE`.
+    - `"PHONE"` - Built-in widget that displays the name of the connected phone and provides quick access to the dial pad, contact list, and call history. Supported sizes: `SMALL_NARROW`, `SMALL_WIDE`.
+    - `"NAVIGATION"` - Built-in widget that displays details of the current navigation maneuver from Android Auto or Autobox. Supported sizes: all.
+    - `"ANALOG_CLOCK"` - Built-in widget that displays analog clock. Supported sizes: `SMALL_NARROW`, `MEDIUM_NARROW`, `LARGE_NARROW`, `MEDIUM_WIDE`, `LARGE_WIDE`.
 
   - `size`  
   One of the following widget's size:
@@ -1173,7 +1256,7 @@ Toggling input focus between overlays, projection, and native UI is triggered by
 
 ### Overlays Configuration
 
-The configuration of the overlays is stored in $HOME/.hudiy/share/config/overlays.json.
+The configuration of the overlays is stored in $HOME/.hudiy/share/config/overlays.json. It can be reloaded at runtime using the `reload_overlays` action.
 
 It contains `overlays` array with objects of following structure:
 
@@ -1217,6 +1300,9 @@ Array of actions on which the overlay will be displayed, based on its visibility
 
 - `staticPosition`  
 Boolean value. A value of `true` disables Drag & Drop and keystrokes (Left, Right, Up, Down) for positioning the overlay on the screen. A value of `false` enables them.
+
+- `enableVirtualKeyboard`  
+Boolean value. A value of `true` allows the virtual keyboard to appear on the overlay when a text input field is focused. Requires `staticPosition` to be set to `true`.
 
 #### Built-in overlays configuration
 
@@ -1444,9 +1530,27 @@ Hudiy can retrieve media metadata and navigation information from Android Auto, 
 
 ![Main screen](images/screenshot11.png)
 
-### Multi-touch
+### Android Auto multi-touch
 
 To use multi-touch in Android Auto on Raspberry Pi OS Desktop, mouse emulation in labwc must be disabled. This can be done in the Raspberry Pi OS Control Centre (Screen section) or directly in the `$HOME/.config/labwc/rc.xml` file.
+
+### Android Auto cluster projection
+
+Hudiy supports cluster and auxiliary display projection. Cluster and auxiliary projections are separate render surfaces (independent from the main projection surface) with their own positioning (width, height, x, y) and video parameters (resolution, margins, fps and DPI). They can be used e.g. to build a custom instrument cluster view, a passenger map display, or a navigation widget for the dashboard.
+
+See [Main Configuration - Android Auto](main_configuration.md#androidauto), [Cluster example](examples/cluster/README.md) and [Map widget example](examples/map_widget/README.md) for more details.
+
+![Main screen](images/screenshot63.png)
+
+![Main screen](images/screenshot64.png)
+
+![Main screen](images/screenshot65.png)
+
+![Main screen](images/screenshot70.png)
+
+![Main screen](images/screenshot72.png)
+
+![Main screen](images/screenshot76.png)
 
 ## CarPlay projection
 
@@ -1459,6 +1563,28 @@ Hudiy can retrieve media metadata and navigation information from CarlinKit CPC2
 ![Main screen](images/screenshot23.png)
 
 ![Main screen](images/screenshot24.png)
+
+### CarPlay multi-touch
+
+To use multi-touch in CarPlay on Raspberry Pi OS Desktop, mouse emulation in labwc must be disabled. This can be done in the Raspberry Pi OS Control Centre (Screen section) or directly in the `$HOME/.config/labwc/rc.xml` file.
+
+### CarPlay cluster projection
+
+Hudiy supports CarPlay cluster display projection. Cluster projection is a separate render surface (independent from the main projection surface) with its own positioning (width, height, x, y) and video parameters (physical screen size, video resolution, and fps). It can be used e.g. to build a custom instrument cluster view or a navigation widget for the dashboard.
+
+*Note: Tested on dongle firmware version 2025.10.15.1127.*
+
+See [Main Configuration - Autobox](main_configuration.md#autobox), [Cluster example](examples/cluster/README.md) and [Map widget example](examples/map_widget/README.md) for more details.
+
+![Main screen](images/screenshot66.png)
+
+![Main screen](images/screenshot67.png)
+
+![Main screen](images/screenshot68.png)
+
+![Main screen](images/screenshot69.png)
+
+![Main screen](images/screenshot71.png)
 
 ## Reverse camera
 
@@ -1491,7 +1617,7 @@ Hudiy provides advanced multi-display support.
 
 It allows independent configuration of position and size for the UI, Android Auto / CarPlay projections, and all overlays — offering complete control over screen layout.
 
-For more information on setting the size and position of these components, see [Main configuration](main_configuration.md).
+For more information on setting the size and position of these components, see [Main configuration](main_configuration.md) and [Cluster example](examples/cluster/README.md).
 
 ## Companion app
 
@@ -1622,9 +1748,10 @@ OBD-II is supported via an ELM327 device. Both Bluetooth and USB ELM327 devices 
 
 Hudiy handles the connection to the device and its initialization. You can communicate directly with the ELM327 through Hudiy via the API. This allows you to create your own widgets, overlays and applications to display OBD-II data in any desired way.
 
-Examples of widgets displaying OBD-II data can be found in the examples directory:
+Examples of displaying OBD-II data can be found in the examples directory:
 
 - [OBD-II Charts](examples/obd_charts/README.md)
+- [DTC](examples/dtc/README.md)
 - [OBD-II Query](examples/api/python/ObdQuery.py)
 
 See [Main Configuration – OBD](main_configuration.md#obd) for configuration details.

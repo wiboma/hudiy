@@ -59,7 +59,7 @@
     <script>
         const CONFIG = {
             apiUrl: "http://127.0.0.1:44411",
-            interval: 1000
+            interval: 250
         };
 
         const GAUGE_CONFIG = {
@@ -167,28 +167,42 @@
 
         function parsePidValue(data) {
             const bytes = data.match(/.{1,2}/g)?.map(h => parseInt(h, 16));
-            if (!bytes || bytes.length < 3) return GAUGE_CONFIG.min;
+            if (!bytes || bytes.length < 3 || bytes.some(Number.isNaN)) return null;
             return GAUGE_CONFIG.parse(bytes);
         }
+
+        let failedAttempts = 0;
+        const maxErrors = 3;
 
         async function fetchAndUpdate() {
             try {
                 const res = await fetch(`${CONFIG.apiUrl}/value?pid=${GAUGE_CONFIG.pid}`);
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data && data.value) {
-                        currentValue = parsePidValue(data.value);
+                const data = res.ok ? await res.json() : null;
+                const val = data && data.value ? parsePidValue(data.value) : null;
+                if (val === null || Number.isNaN(val)) {
+                    failedAttempts++;
+                    if (failedAttempts >= maxErrors) {
+                        currentValue = GAUGE_CONFIG.min;
                     }
+                } else {
+                    failedAttempts = 0;
+                    currentValue = val;
                 }
             } catch (e) {
+                failedAttempts++;
+                if (failedAttempts >= maxErrors) {
+                    currentValue = GAUGE_CONFIG.min;
+                }
+            } finally {
+                drawGauge();
+                const delay = failedAttempts > 0 ? Math.max(CONFIG.interval, 1000) : CONFIG.interval;
+                setTimeout(fetchAndUpdate, delay);
             }
-            drawGauge();
         }
 
         function init() {
             drawGauge();
             fetchAndUpdate();
-            setInterval(fetchAndUpdate, CONFIG.interval);
         }
 
         window.addEventListener('resize', drawGauge);

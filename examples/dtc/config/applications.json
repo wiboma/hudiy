@@ -1,0 +1,12 @@
+{
+    "applications": [
+        {
+            "action": "dtc_application",
+            "url": "http://127.0.0.1:44413",
+            "allowBackground": false,
+            "controlAudioFocus": false,
+            "fullscreen": false,
+            "zoomFactor": 1.0
+        }
+    ]
+}

@@ -1,0 +1,418 @@
+@font-face {
+    font-family: 'Roboto';
+    src: url('/static/Roboto-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --surface: #141218;
+    --on-surface: #e6e0e9;
+    --on-surface-variant: #cac4d0;
+    --outline: #938f99;
+    --primary: #d0bcff;
+    --on-primary: #381e72;
+    --secondary: #ccc2dc;
+    --tertiary: #efb8c8;
+    --on-tertiary: #492532;
+    --tertiary-container: #633b48;
+    --on-tertiary-container: #ffd8e4;
+    --shadow: #000000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+html,
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--on-surface);
+    font-family: 'Roboto', sans-serif;
+}
+
+.corner-btn {
+    position: fixed;
+    top: 1.55vh;
+    left: 1.55vh;
+    width: 10.4vh;
+    height: 10.4vh;
+    border-radius: 50%;
+    border: max(2px, 0.78vh) solid transparent;
+    background: transparent;
+    color: var(--on-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    outline: none;
+    z-index: 10;
+}
+
+.corner-btn svg {
+    width: 64%;
+    height: 64%;
+    fill: currentColor;
+}
+
+.corner-btn.focused {
+    border-color: var(--outline);
+    transition: border-color 150ms linear;
+}
+
+.view {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 5vh 2.5vh 2.5vh 13.25vh;
+}
+
+@media (max-aspect-ratio: 1599/1000) {
+    .view {
+        padding: 15.6vh 2.5vh 2.5vh 2.5vh;
+    }
+
+    #listView {
+        padding-top: 13vh;
+    }
+}
+
+.view.active {
+    display: flex;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#listView {
+    flex-direction: row;
+    gap: 2vh;
+}
+
+.list-wrap {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 1vh;
+}
+
+.dtc-list {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 4px;
+    touch-action: none;
+}
+
+.dtc-list-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 0 4px 0;
+}
+
+.dtc-item {
+    position: relative;
+    flex-shrink: 0;
+    height: 18vh;
+    min-height: 60px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 2.4vh;
+    padding: 0 3.6vh;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background: transparent;
+    color: var(--on-surface);
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+}
+
+.dtc-item.focused {
+    border-color: var(--outline);
+    transition: border-color 150ms linear;
+}
+
+.dtc-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 2px;
+    background: linear-gradient(to right, transparent 0%, var(--on-surface) 50%, transparent 100%);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.dtc-item.focused::after {
+    opacity: 0;
+}
+
+.dtc-code {
+    flex-shrink: 0;
+    font-size: max(17px, 5.2vh);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+}
+
+.scroll-text {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.scroll-text>span {
+    display: inline-block;
+}
+
+.dtc-name {
+    flex: 1;
+    min-width: 0;
+    font-size: max(16px, 5vh);
+}
+
+.dtc-chevron {
+    flex-shrink: 0;
+    width: max(28px, 8.8vh);
+    height: max(28px, 8.8vh);
+    color: var(--on-surface);
+}
+
+.dtc-chevron svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.scroll-buttons {
+    flex-shrink: 0;
+    width: max(64px, 15.5vh);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13vh 0;
+}
+
+.scroll-btn {
+    width: max(54px, 13vh);
+    height: max(54px, 13vh);
+    border-radius: 50%;
+    border: max(3px, 0.9vh) solid transparent;
+    background: transparent;
+    color: var(--on-surface-variant);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    outline: none;
+}
+
+.scroll-btn svg {
+    width: 82%;
+    height: 82%;
+    fill: currentColor;
+}
+
+.scroll-btn.focused {
+    border-color: var(--outline);
+    color: var(--on-surface);
+    transition: border-color 150ms linear;
+}
+
+.buttons-column {
+    flex-shrink: 0;
+    width: clamp(115px, 16.5vw, 195px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5vh;
+}
+
+.side-btn {
+    position: relative;
+    flex: 1;
+    max-height: 36vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+    padding: 2vh 1.5vh;
+    border-radius: 12px;
+    border: 3px solid transparent;
+    background: transparent;
+    color: var(--on-surface);
+    font-family: 'Roboto', sans-serif;
+    font-size: max(15px, 4.4vh);
+    cursor: pointer;
+    outline: none;
+}
+
+.side-btn svg {
+    width: clamp(32px, 8.5vh, 64px);
+    height: clamp(32px, 8.5vh, 64px);
+    fill: currentColor;
+}
+
+.side-btn::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(to right, transparent 0%, var(--on-surface) 50%, transparent 100%);
+    opacity: 0.3;
+}
+
+.side-btn.focused {
+    border-color: var(--outline);
+    transition: border-color 150ms linear;
+}
+
+.side-btn.focused::after {
+    opacity: 0;
+}
+
+.side-btn.disabled {
+    opacity: 0.4;
+}
+
+#detailView {
+    flex-direction: column;
+    gap: 5vh;
+}
+
+.detail-title {
+    flex-shrink: 0;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 1.6vh;
+    padding-left: 2.5vh;
+    overflow: hidden;
+}
+
+.detail-code {
+    flex-shrink: 0;
+    font-size: max(20px, 6.2vh);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+}
+
+.detail-sep {
+    flex-shrink: 0;
+    font-size: max(18px, 5.4vh);
+    color: var(--secondary);
+}
+
+.detail-name {
+    flex: 1;
+    min-width: 0;
+    font-size: max(18px, 5.6vh);
+    color: var(--secondary);
+}
+
+.detail-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 1.5vh;
+    padding-left: 2.5vh;
+}
+
+.detail-body {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    padding-right: 1vh;
+    touch-action: none;
+}
+
+.detail-description {
+    font-size: max(17px, 5.4vh);
+    line-height: 1.5;
+    color: var(--on-surface);
+}
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 100;
+}
+
+.confirm-box {
+    min-width: clamp(280px, 48vw, 520px);
+    max-width: 85vw;
+    padding: 7vh 9vh;
+    border-radius: 6px;
+    background: var(--tertiary-container);
+    color: var(--on-tertiary-container);
+    box-shadow: 0 0 18px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6vh;
+    text-align: center;
+}
+
+.confirm-label {
+    font-size: clamp(18px, 4.8vh, 34px);
+    color: var(--on-tertiary-container);
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 4vh;
+}
+
+.confirm-btn {
+    min-width: clamp(110px, 24vh, 200px);
+    height: clamp(46px, 12vh, 80px);
+    border-radius: 10px;
+    border: none;
+    background: var(--tertiary);
+    color: var(--on-tertiary);
+    font-family: 'Roboto', sans-serif;
+    font-size: clamp(16px, 4vh, 28px);
+    cursor: pointer;
+    outline: none;
+}
+
+.confirm-btn.focused,
+.confirm-btn:active {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.trigger-on {
+    border-color: var(--outline) !important;
+    transition: border-color 150ms linear !important;
+}
+
+.trigger-off {
+    border-color: transparent !important;
+    transition: none !important;
+}

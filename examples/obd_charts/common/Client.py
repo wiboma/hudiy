@@ -16,6 +16,9 @@ class ClientEventHandler:
     def on_hello_response(self, client, message):
         pass
 
+    def on_disconnected(self, client):
+        pass
+
     def on_register_status_icon_response(self, client, message):
         pass
 
@@ -41,6 +44,9 @@ class ClientEventHandler:
         pass
 
     def on_navigation_maneuver_distance(self, client, message):
+        pass
+
+    def on_navigation_destination_details(self, client, message):
         pass
 
     def on_register_audio_focus_receiver_response(self, client, message):
@@ -101,25 +107,38 @@ class Client:
         self._send_lock = threading.Lock()
         self._receive_lock = threading.Lock()
         self._receive_buffer = b''
+        self._stop_event = threading.Event()
 
     def set_event_handler(self, event_handler):
         self._event_handler = event_handler
 
-    def connect(self, hostname, port, use_websocket=False):
+    def is_connected(self):
+        return self._connected
+
+    def _connect(self, hostname, port, use_websocket=False):
         self._use_websocket = use_websocket
 
         if self._connected:
-            self.disconnect()
+            self.close()
 
         if self._use_websocket:
-            self._websocket = websocket.create_connection(
-                f"ws://{hostname}:{port}/")
+            try:
+                self._websocket = websocket.create_connection(
+                    f"ws://{hostname}:{port}/")
+            except (OSError, websocket.WebSocketException) as e:
+                raise ConnectionError(str(e)) from e
             self._socket = None
         else:
-            self._socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            self._socket.connect((hostname, port))
+            sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            try:
+                sock.connect((hostname, port))
+            except OSError as e:
+                sock.close()
+                raise ConnectionError(str(e)) from e
+            self._socket = sock
             self._websocket = None
 
+        self._receive_buffer = b''
         self._connected = True
         self._send_hello(self._name)
 
@@ -127,33 +146,43 @@ class Client:
         if not self._connected:
             return
 
-        if self._use_websocket and self._websocket:
-            self._websocket.close()
-        elif self._socket:
-            self._socket.close()
-
-        self._connected = False
+        try:
+            if self._use_websocket and self._websocket:
+                self._websocket.close()
+            elif self._socket:
+                self._socket.close()
+        except (OSError, websocket.WebSocketException):
+            pass
+        finally:
+            self._websocket = None
+            self._socket = None
+            self._receive_buffer = b''
+            self._connected = False
 
     def disconnect(self):
+        self._stop_event.set()
         if not self._connected:
             return
 
-        try:
-            self.send(hudiy_api.MESSAGE_BYEBYE, 0, bytes())
-        except Exception:
-            pass
-        finally:
-            self.close()
+        self.send(hudiy_api.MESSAGE_BYEBYE, 0, bytes())
+        self.close()
 
     def send(self, id, flags, payload):
         with self._send_lock:
+            if not self._connected:
+                return False
+
             header = struct.pack('<III', len(payload), id, flags)
             message = header + payload
 
-            if self._use_websocket:
-                self._websocket.send_binary(message)
-            else:
-                self._socket.sendall(message)
+            try:
+                if self._use_websocket:
+                    self._websocket.send_binary(message)
+                else:
+                    self._socket.sendall(message)
+                return True
+            except (OSError, websocket.WebSocketException):
+                return False
 
     def receive(self) -> Message:
         with self._receive_lock:
@@ -175,12 +204,22 @@ class Client:
                     self._receive_buffer = self._receive_buffer[take:]
                     continue
 
-                chunk = self._websocket.recv()
+                try:
+                    chunk = self._websocket.recv()
+                except (OSError, websocket.WebSocketException) as e:
+                    raise ConnectionError(str(e)) from e
+
+                if not chunk:
+                    raise ConnectionError("WebSocket closed")
                 if isinstance(chunk, str):
                     chunk = chunk.encode('utf-8')
                 self._receive_buffer += chunk
             else:
-                chunk = self._socket.recv(size - len(data))
+                try:
+                    chunk = self._socket.recv(size - len(data))
+                except OSError as e:
+                    raise ConnectionError(str(e)) from e
+
                 if not chunk:
                     raise ConnectionError("Socket closed")
                 data += chunk
@@ -193,15 +232,17 @@ class Client:
         hello_request.api_version.major = hudiy_api.API_MAJOR_VERSION
         hello_request.api_version.minor = hudiy_api.API_MINOR_VERSION
 
-        self.send(hudiy_api.MESSAGE_HELLO_REQUEST, 0,
-                  hello_request.SerializeToString())
+        if not self.send(hudiy_api.MESSAGE_HELLO_REQUEST, 0,
+                         hello_request.SerializeToString()):
+            raise ConnectionError("Failed to send hello request")
 
     def wait_for_message(self):
         can_continue = True
         message = self.receive()
 
         if message.id == hudiy_api.MESSAGE_PING:
-            self.send(hudiy_api.MESSAGE_PONG, 0, bytes())
+            if not self.send(hudiy_api.MESSAGE_PONG, 0, bytes()):
+                raise ConnectionError("Failed to send pong")
         elif message.id == hudiy_api.MESSAGE_BYEBYE:
             can_continue = False
 
@@ -249,6 +290,11 @@ class Client:
                 resp = hudiy_api.NavigationManeuverDistance()
                 resp.ParseFromString(message.payload)
                 self._event_handler.on_navigation_maneuver_distance(self, resp)
+            elif message.id == hudiy_api.MESSAGE_NAVIGATION_DESTINATION_DETAILS:
+                resp = hudiy_api.NavigationDestinationDetails()
+                resp.ParseFromString(message.payload)
+                self._event_handler.on_navigation_destination_details(
+                    self, resp)
             elif message.id == hudiy_api.MESSAGE_REGISTER_AUDIO_FOCUS_RECEIVER_RESPONSE:
                 resp = hudiy_api.RegisterAudioFocusReceiverResponse()
                 resp.ParseFromString(message.payload)
@@ -307,4 +353,50 @@ class Client:
                 resp.ParseFromString(message.payload)
                 self._event_handler.on_aux_playback_event(self, resp)
 
-        return can_continue
+        return can_continue and not self._stop_event.is_set()
+
+    def connect(self,
+                hostname,
+                port,
+                use_websocket=False,
+                reconnect_delay=2,
+                reconnect_attempts=-1):
+        self._stop_event.clear()
+        connected = False
+        attempts = 0
+        try:
+            while not self._stop_event.is_set():
+                connected = False
+                try:
+                    self._connect(hostname, port, use_websocket=use_websocket)
+                    connected = True
+                    attempts = 0
+                    while self.wait_for_message():
+                        pass
+                    if not self._stop_event.is_set():
+                        print("Disconnected from Hudiy.")
+                except ConnectionError as e:
+                    if not self._stop_event.is_set():
+                        print(f"Connection error: {e}.")
+
+                self.close()
+                if connected and self._event_handler is not None:
+                    self._event_handler.on_disconnected(self)
+                connected = False
+
+                if self._stop_event.is_set():
+                    break
+
+                if reconnect_attempts >= 0 and attempts >= reconnect_attempts:
+                    break
+
+                attempts += 1
+                print(f"Reconnecting in {reconnect_delay}s...")
+                if self._stop_event.wait(reconnect_delay):
+                    break
+        except KeyboardInterrupt:
+            pass
+        finally:
+            if connected and self._event_handler is not None:
+                self._event_handler.on_disconnected(self)
+            self.disconnect()

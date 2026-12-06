@@ -51,7 +51,7 @@ Polling frequency, PID, colors, labels, and other customizations can be configur
 
 The Python backend features a simple Flask HTTP server that serves both the widgets and the REST API.
 
-Through the REST API, widgets can retrieve measurement history via the GET /history endpoint and the current PID value via GET /value.
+Through the REST API, widgets can retrieve measurement history via the `GET /history` endpoint and the current PID value via `GET /value`.
 
 The Hudiy API is used to fetch PID data from the ELM327 device.
 

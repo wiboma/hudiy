@@ -18,7 +18,8 @@
         "framelessWindow" : true,
         "rotation" : "NORMAL",
         "activeBoundaries" : true,
-        "useWebCache" : true
+        "useWebCache" : true,
+        "webUserAgent" : ""
     },
     "appearance" : {
         "timeFormat" : "24h",
@@ -31,7 +32,11 @@
         "g" : 100,
         "b" : 100,
         "gamma" : 100,
-        "contrast" : 100
+        "contrast" : 100,
+        "saturation" : 100,
+        "sharpness" : 0,
+        "sharpnessRadius" : 1.0,
+        "textRenderingType" : "NATIVE"
     },
     "theme" : {
         "darkThemeEnabled" : true,
@@ -110,9 +115,51 @@
         "height" : 0,
         "x" : 0,
         "y" : 0,
+        "wirelessPort" : 5000,
         "gpsDataSource" : "GPSD",
         "useDrm" : false,
-        "dayNightMode" : "COMMON"
+        "useFlatVideoBuffering" : false,
+        "dayNightMode" : "COMMON",
+        "cluster" : {
+            "enabled" : false,
+            "width" : 0,
+            "height" : 0,
+            "x" : 0,
+            "y" : 0,
+            "resolution" : "480p",
+            "fps" : "30",
+            "dpi" : 160,
+            "widthMargin" : 0,
+            "heightMargin" : 0,
+            "roundedCorners" : false,
+            "inputPassthrough" : false,
+            "contentInsets" : {
+                "top" : 0,
+                "bottom" : 0,
+                "left" : 0,
+                "right" : 0
+            }
+        },
+        "auxiliary" : {
+            "enabled" : false,
+            "width" : 0,
+            "height" : 0,
+            "x" : 0,
+            "y" : 0,
+            "resolution" : "480p",
+            "fps" : "30",
+            "dpi" : 160,
+            "widthMargin" : 0,
+            "heightMargin" : 0,
+            "roundedCorners" : false,
+            "inputPassthrough" : false,
+            "contentInsets" : {
+                "top" : 0,
+                "bottom" : 0,
+                "left" : 0,
+                "right" : 0
+            }
+        }
     },
     "hotspot" : {
         "enabled" : true,
@@ -262,6 +309,7 @@
         "autoGain" : true,
         "gain" : 0,
         "stereoThreshold" : 0,
+        "showSignalQuality" : true,
         "presets" : [
 
         ]
@@ -272,6 +320,8 @@
         "height" : 0,
         "videoWidth" : 0,
         "videoHeight" : 0,
+        "screenWidth" : 0,
+        "screenHeight" : 0,
         "x" : 0,
         "y" : 0,
         "oemName" : "Hudiy",
@@ -293,7 +343,27 @@
         "dayNightMode" : "COMMON",
         "navigationUnits" : "METRIC",
         "maneuverMininalDisplayTimeMs" : 500,
-        "mediaDelay" : 300
+        "mediaDelay" : 300,
+        "upsampling" : false,
+        "cluster" : {
+            "enabled" : false,
+            "width" : 0,
+            "height" : 0,
+            "screenWidth" : 0,
+            "screenHeight" : 0,
+            "x" : 0,
+            "y" : 0,
+            "fps" : "30",
+            "roundedCorners" : false,
+            "inputPassthrough" : false,
+            "safeArea" : {
+                "width" : 0,
+                "height" : 0,
+                "x" : 0,
+                "y" : 0,
+                "drawOutside" : false
+            }
+        }
     },
     "obd" : {
         "deviceType" : "NONE",

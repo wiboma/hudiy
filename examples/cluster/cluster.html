@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, height=480, initial-scale=1.0" />
+  <title></title>
+  <style>
+    @font-face {
+      font-family: 'Michroma';
+      src: url('assets/Michroma-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Exo 2';
+      src: url('assets/Exo2-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Exo 2';
+      src: url('assets/Exo2-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 1280px;
+      height: 480px;
+      overflow: hidden;
+      background: transparent;
+      color: #f3f6fa;
+      font-family: 'Exo 2', system-ui, -apple-system, sans-serif;
+    }
+
+    .cockpit-shell {
+      position: relative;
+      width: 1280px;
+      height: 480px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .side-mask {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 230px;
+      z-index: 1;
+    }
+
+    .side-mask.left {
+      left: 0;
+      background: linear-gradient(to right, #0b121d 0, #0b121d 226px, rgba(11, 18, 29, 0) 100%);
+    }
+
+    .side-mask.right {
+      right: 0;
+      background: linear-gradient(to left, #0b121d 0, #0b121d 226px, rgba(11, 18, 29, 0) 100%);
+    }
+
+    .top-bar,
+    .bottom-bar {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 828px;
+      z-index: 5;
+      background: #0b121d;
+    }
+
+    .top-bar {
+      top: 0;
+      height: 44px;
+      border-bottom: 1px solid rgba(160, 195, 235, 0.5);
+    }
+
+    .bottom-bar {
+      bottom: 0;
+      height: 48px;
+      border-top: 1px solid rgba(160, 195, 235, 0.5);
+    }
+
+    .gauges-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    .gauge {
+      position: absolute;
+      top: 8px;
+      width: 464px;
+      height: 464px;
+      border-radius: 50%;
+    }
+
+    .gauge::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      box-shadow: 0 0 42px 12px rgba(11, 18, 29, 0.95);
+      z-index: 0;
+    }
+
+    #rpm-gauge { left: -6px; }
+    #speed-gauge { right: -6px; }
+
+    .dial-svg,
+    .needle-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    .needle-svg {
+      transition: transform 0.14s cubic-bezier(0.22, 0.8, 0.35, 1);
+      will-change: transform;
+    }
+
+    #rpm-needle { transform: rotate(-120deg); }
+    #speed-needle { transform: rotate(-140deg); }
+
+    .dial-number {
+      font-family: 'Michroma', 'Exo 2', sans-serif;
+      fill: #f4f7fb;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .dial-number.speed-num { letter-spacing: -0.04em; }
+    .dial-number.red { fill: #ff3030; }
+
+    .dial-sublabel {
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: central;
+      letter-spacing: 0.04em;
+    }
+
+    .gauge-inner-display {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 238px;
+      height: 238px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 4;
+    }
+
+    .gear-display,
+    .speed-digital {
+      font-family: 'Michroma', 'Exo 2', sans-serif;
+      font-size: 68px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .gear-display { line-height: 1; }
+    .speed-digital { line-height: 1.05; }
+
+    .speed-unit {
+      font-size: 20px;
+      color: #9aa7b8;
+      font-weight: 600;
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <div class="cockpit-shell">
+    <div class="side-mask left"></div>
+    <div class="side-mask right"></div>
+    <div class="top-bar"></div>
+    <div class="bottom-bar"></div>
+
+    <div class="gauges-layer">
+      <div class="gauge" id="rpm-gauge">
+        <svg class="dial-svg" viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="metallicRim" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#d4e0ee" />
+              <stop offset="25%" stop-color="#879ab2" />
+              <stop offset="50%" stop-color="#3c4b60" />
+              <stop offset="76%" stop-color="#90a4bc" />
+              <stop offset="100%" stop-color="#e3ecf7" />
+            </linearGradient>
+            <linearGradient id="bezelHighlight" x1="12%" y1="5%" x2="88%" y2="95%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
+              <stop offset="28%" stop-color="#d5e4f5" stop-opacity="0.45" />
+              <stop offset="50%" stop-color="#8aa0ba" stop-opacity="0.14" />
+              <stop offset="76%" stop-color="#c5d7ec" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.72" />
+            </linearGradient>
+            <linearGradient id="bezelInnerSlope" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#070b12" stop-opacity="0.72" />
+              <stop offset="50%" stop-color="#1e2a3b" stop-opacity="0.5" />
+              <stop offset="100%" stop-color="#a2b7cf" stop-opacity="0.4" />
+            </linearGradient>
+            <radialGradient id="dialBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#161f2e" />
+              <stop offset="55%" stop-color="#0d131d" />
+              <stop offset="100%" stop-color="#070a10" />
+            </radialGradient>
+            <radialGradient id="innerPlate" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#253247" />
+              <stop offset="65%" stop-color="#141c2a" />
+              <stop offset="100%" stop-color="#0b1019" />
+            </radialGradient>
+            <g id="dial-bg">
+              <circle cx="200" cy="200" r="186" fill="url(#dialBg)" />
+              <circle cx="200" cy="200" r="184" fill="none" stroke="rgba(0, 0, 0, 0.35)" stroke-width="3.5" />
+            </g>
+            <g id="dial-rings">
+              <circle cx="200" cy="200" r="188.5" fill="none" stroke="url(#metallicRim)" stroke-width="6" />
+              <circle cx="200" cy="200" r="191.3" fill="none" stroke="rgba(8, 12, 20, 0.75)" stroke-width="1" />
+              <circle cx="200" cy="200" r="185.8" fill="none" stroke="url(#bezelInnerSlope)" stroke-width="1.2" />
+              <circle cx="200" cy="200" r="188.6" fill="none" stroke="url(#bezelHighlight)" stroke-width="1.6" />
+              <circle cx="200" cy="200" r="110.8" fill="none" stroke="rgba(0, 0, 0, 0.35)" stroke-width="2" />
+              <circle cx="200" cy="200" r="108" fill="url(#innerPlate)" stroke="url(#metallicRim)" stroke-width="4.2" />
+              <circle cx="200" cy="200" r="110" fill="none" stroke="rgba(8, 12, 20, 0.7)" stroke-width="0.9" />
+              <circle cx="200" cy="200" r="108.1" fill="none" stroke="url(#bezelHighlight)" stroke-width="1.2" />
+              <circle cx="200" cy="200" r="106" fill="none" stroke="url(#bezelInnerSlope)" stroke-width="1" />
+              <circle cx="200" cy="200" r="104" fill="none" stroke="rgba(120, 175, 240, 0.25)" stroke-width="1" />
+            </g>
+            <g id="needle-shape">
+              <polygon points="193,95 207,95 203.2,16 196.8,16" fill="rgba(255, 30, 30, 0.2)" />
+              <polygon points="194.8,94.5 205.2,94.5 202.2,17 197.8,17" fill="rgba(255, 30, 30, 0.35)" />
+              <polygon points="196.2,94 203.8,94 201.3,18 198.7,18" fill="#ff1e1e" />
+              <line x1="200" y1="90" x2="200" y2="21" stroke="#ff9a9a" stroke-width="1.4" />
+            </g>
+          </defs>
+
+          <use href="#dial-bg" />
+          <g id="rpm-ticks"></g>
+          <use href="#dial-rings" />
+          <text x="200" y="347" class="dial-sublabel" fill="#b4c2d4" font-size="14">1/min x 1000</text>
+        </svg>
+
+        <svg class="needle-svg" viewBox="0 0 400 400" id="rpm-needle">
+          <use href="#needle-shape" />
+        </svg>
+
+        <div class="gauge-inner-display">
+          <div class="gear-display" id="gear-val">P</div>
+        </div>
+      </div>
+
+      <div class="gauge" id="speed-gauge">
+        <svg class="dial-svg" viewBox="0 0 400 400">
+          <use href="#dial-bg" />
+          <g id="speed-ticks"></g>
+          <use href="#dial-rings" />
+        </svg>
+
+        <svg class="needle-svg" viewBox="0 0 400 400" id="speed-needle">
+          <use href="#needle-shape" />
+        </svg>
+
+        <div class="gauge-inner-display">
+          <div class="speed-digital" id="speed-digital">0</div>
+          <div class="speed-unit">km/h</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function polar(r, deg) {
+      const rad = (deg - 90) * Math.PI / 180;
+      return { x: 200 + r * Math.cos(rad), y: 200 + r * Math.sin(rad) };
+    }
+
+    function drawRpmDial() {
+      const s = polar(183, 75);
+      const e = polar(183, 120);
+      let html = `<path d="M ${s.x} ${s.y} A 183 183 0 0 1 ${e.x} ${e.y}" fill="none" stroke="#ff1f1f" stroke-width="5.5" />`;
+
+      for (let val = 0; val <= 8; val += 0.25) {
+        const angle = -120 + val * 30;
+        const isMajor = Number.isInteger(val);
+        const isHalf = Math.abs((val % 1) - 0.5) < 0.01;
+        const isRed = val >= 6.5;
+
+        const p1 = polar(180, angle);
+        const p2 = polar(isMajor ? 165 : (isHalf ? 170 : 174), angle);
+        const stroke = isRed ? "#ff2626" : (isMajor ? "#ffffff" : "rgba(215,228,245,0.75)");
+        const width = isMajor ? 3 : (isHalf ? 2 : 1.2);
+        html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${stroke}" stroke-width="${width}" />`;
+
+        if (isMajor) {
+          const pos = polar(141, angle);
+          const cls = isRed ? "dial-number red" : "dial-number";
+          html += `<text x="${pos.x}" y="${pos.y}" class="${cls}" font-size="21">${val}</text>`;
+        }
+      }
+
+      document.getElementById("rpm-ticks").innerHTML = html;
+    }
+
+    function convertSpeedtoAngle(kmh) {
+      return -140 + (Math.max(0, Math.min(300, kmh)) / 300) * 280;
+    }
+
+    function drawSpeedDial() {
+      let html = "";
+
+      for (let s = 0; s <= 300; s += 5) {
+        const angle = convertSpeedtoAngle(s);
+        const isMajor = s % 20 === 0;
+        const isMedium = s % 10 === 0;
+        const isRed = s === 130;
+
+        const p1 = polar(180, angle);
+        const p2 = polar(isMajor ? 167 : (isRed ? 169 : (isMedium ? 171 : 175)), angle);
+        const stroke = isRed ? "#ff2626" : (isMajor ? "#ffffff" : "rgba(215,228,245,0.75)");
+        const width = isMajor ? 2.8 : (isRed ? 2.2 : (isMedium ? 1.6 : 1.1));
+        html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${stroke}" stroke-width="${width}" />`;
+
+        if (isMajor) {
+          const topBoost = Math.max(0, Math.cos(angle * Math.PI / 180)) * 8;
+          const pos = polar((s >= 100 ? 139 : 142) + topBoost, angle);
+          html += `<text x="${pos.x}" y="${pos.y}" class="dial-number speed-num" font-size="13.5">${s}</text>`;
+        }
+      }
+
+      document.getElementById("speed-ticks").innerHTML = html;
+    }
+
+    const rpmNeedle = document.getElementById("rpm-needle");
+    const speedNeedle = document.getElementById("speed-needle");
+    const speedDigital = document.getElementById("speed-digital");
+    const gearVal = document.getElementById("gear-val");
+
+    let lastRpmAngle = "-120.00";
+    let lastSpeedAngle = "-140.00";
+    let lastSpeedText = "0";
+    let lastGear = "P";
+
+    window.cockpit = {
+      setRpm(rpm) {
+        const clamped = Math.max(0, Math.min(8000, rpm));
+        const angle = (-120 + (clamped / 1000) * 30).toFixed(2);
+        if (angle !== lastRpmAngle) {
+          lastRpmAngle = angle;
+          rpmNeedle.style.transform = `rotate(${angle}deg)`;
+        }
+      },
+      setSpeed(kmh) {
+        const clamped = Math.max(0, Math.min(300, kmh));
+        const angle = convertSpeedtoAngle(clamped).toFixed(2);
+        if (angle !== lastSpeedAngle) {
+          lastSpeedAngle = angle;
+          speedNeedle.style.transform = `rotate(${angle}deg)`;
+        }
+        const text = String(Math.round(clamped));
+        if (text !== lastSpeedText) {
+          lastSpeedText = text;
+          speedDigital.textContent = text;
+        }
+      },
+      setGear(gear) {
+        const text = String(gear);
+        if (text !== lastGear) {
+          lastGear = text;
+          gearVal.textContent = text;
+        }
+      }
+    };
+
+    drawRpmDial();
+    drawSpeedDial();
+  </script>
+</body>
+</html>

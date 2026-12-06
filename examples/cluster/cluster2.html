@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, height=480, initial-scale=1.0" />
+  <title></title>
+  <style>
+    @font-face {
+      font-family: 'Roboto';
+      src: url('../api/js/Roboto-Regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 1280px;
+      height: 480px;
+      overflow: hidden;
+      background: transparent;
+      color: #ffffff;
+      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    }
+
+    .cockpit-shell {
+      position: relative;
+      width: 1280px;
+      height: 480px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .side-mask {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 230px;
+      z-index: 1;
+    }
+
+    .side-mask.left {
+      left: 0;
+      background: linear-gradient(to right, #00060c 0, #00060c 226px, rgba(0, 6, 12, 0) 100%);
+    }
+
+    .side-mask.right {
+      right: 0;
+      background: linear-gradient(to left, #00060c 0, #00060c 226px, rgba(0, 6, 12, 0) 100%);
+    }
+
+    .top-bar,
+    .bottom-bar {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 828px;
+      z-index: 5;
+      background: #00060c;
+    }
+
+    .top-bar {
+      top: 0;
+      height: 44px;
+      border-bottom: 1px solid rgba(180, 220, 255, 0.25);
+    }
+
+    .bottom-bar {
+      bottom: 0;
+      height: 48px;
+      border-top: 1px solid rgba(180, 220, 255, 0.25);
+    }
+
+    .gauges-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    .gauge {
+      position: absolute;
+      top: 8px;
+      width: 464px;
+      height: 464px;
+      border-radius: 50%;
+    }
+
+    .gauge::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      box-shadow: 0 0 42px 12px rgba(0, 6, 12, 0.95);
+      z-index: 0;
+    }
+
+    #rpm-gauge { left: -6px; }
+    #speed-gauge { right: -6px; }
+
+    .gauge canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="cockpit-shell">
+    <div class="side-mask left"></div>
+    <div class="side-mask right"></div>
+    <div class="top-bar"></div>
+    <div class="bottom-bar"></div>
+
+    <div class="gauges-layer">
+      <div class="gauge" id="rpm-gauge">
+        <canvas id="rpmBgCanvas"></canvas>
+        <canvas id="rpmNeedleCanvas"></canvas>
+      </div>
+
+      <div class="gauge" id="speed-gauge">
+        <canvas id="speedBgCanvas"></canvas>
+        <canvas id="speedNeedleCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rpmBgCanvas = document.getElementById("rpmBgCanvas");
+    const rpmNeedleCanvas = document.getElementById("rpmNeedleCanvas");
+    const speedBgCanvas = document.getElementById("speedBgCanvas");
+    const speedNeedleCanvas = document.getElementById("speedNeedleCanvas");
+
+    const rpmBgCtx = rpmBgCanvas.getContext("2d");
+    const rpmNeedleCtx = rpmNeedleCanvas.getContext("2d");
+    const speedBgCtx = speedBgCanvas.getContext("2d");
+    const speedNeedleCtx = speedNeedleCanvas.getContext("2d");
+
+    const minRpm = 0;
+    const maxRpm = 8;
+    const dangerZoneStart = 6.5;
+
+    const minSpeed = 0;
+    const maxSpeed = 280;
+
+    let currentRpm = 0;
+    let targetRpm = 0;
+    let currentSpeed = 0;
+    let targetSpeed = 0;
+    let currentGear = "P";
+    let animating = false;
+
+    const gaugeSize = 464;
+    const cx = gaugeSize / 2;
+    const cy = gaugeSize / 2;
+    const radius = gaugeSize * 0.44;
+
+    function setupCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = gaugeSize * dpr;
+      canvas.height = gaugeSize * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return ctx;
+    }
+
+    function drawArc(cx, cy, r, start, end, color, width, ctx) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, start, end);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+
+    function drawOuterGlassRing(ctx) {
+      const outer = radius * 1.1;
+      const inner = radius * 1.02;
+      const grad = ctx.createLinearGradient(cx, cy - outer, cx, cy + outer);
+      grad.addColorStop(0.0, "rgba(255,255,255,0.2)");
+      grad.addColorStop(0.4, "rgba(180,220,255,0.08)");
+      grad.addColorStop(0.7, "rgba(120,160,200,0.04)");
+      grad.addColorStop(1.0, "rgba(180,210,245,0.09)");
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, outer, 0, 2 * Math.PI);
+      ctx.arc(cx, cy, inner, 0, 2 * Math.PI, true);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill("evenodd");
+
+      drawArc(cx, cy, outer - 1, 0, Math.PI * 2, "rgba(255,255,255,0.25)", 1, ctx);
+      drawArc(cx, cy, inner + 0.5, 0, Math.PI * 2, "rgba(255,255,255,0.08)", 1, ctx);
+      ctx.restore();
+    }
+
+    function drawGlassReflection(ctx) {
+      const r = radius * 1.07;
+      const grad = ctx.createLinearGradient(cx, cy - r, cx, cy);
+      grad.addColorStop(0.0, "rgba(255,255,255,0.08)");
+      grad.addColorStop(0.5, "rgba(255,255,255,0.03)");
+      grad.addColorStop(1.0, "rgba(255,255,255,0)");
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+      ctx.clip();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, Math.PI, 2 * Math.PI);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawDialBase(ctx) {
+      ctx.fillStyle = "#00060c";
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.1, 0, 2 * Math.PI);
+      ctx.fill();
+
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius + 10);
+      grad.addColorStop(0.6, "#001020");
+      grad.addColorStop(1.0, "#000000");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 10, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    function drawRpmDial(ctx) {
+      ctx.clearRect(0, 0, gaugeSize, gaugeSize);
+      drawDialBase(ctx);
+
+      const a1 = Math.PI * (0.75 + 1.5 * (dangerZoneStart - minRpm) / (maxRpm - minRpm));
+      const a2 = Math.PI * 2.25;
+      drawArc(cx, cy, radius - 8, a1, a2, "#a30000", radius * 0.09, ctx);
+
+      for (let i = minRpm; i <= maxRpm + 1e-6; i += 0.2) {
+        const angle = Math.PI * (0.75 + 1.5 * (i - minRpm) / (maxRpm - minRpm));
+        const isMajor = Math.abs(i - Math.round(i)) < 1e-6;
+        const len = isMajor ? radius * 0.1 : radius * 0.04;
+        const inner = radius - len;
+        const outer = radius - 2;
+
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner);
+        ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer);
+        ctx.strokeStyle = "#ccc";
+        ctx.lineWidth = isMajor ? 2 : 1;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "white";
+      ctx.font = `${radius * 0.12}px Roboto`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let i = Math.ceil(minRpm); i <= maxRpm; i++) {
+        const angle = Math.PI * (0.75 + 1.5 * (i - minRpm) / (maxRpm - minRpm));
+        const x = cx + Math.cos(angle) * (radius - radius * 0.2);
+        const y = cy + Math.sin(angle) * (radius - radius * 0.2);
+        ctx.fillText(i.toString(), x, y);
+      }
+
+      ctx.fillStyle = "#aaa";
+      ctx.font = `${radius * 0.09}px Roboto`;
+      ctx.fillText("× 1000/min", cx, cy + radius * 0.52);
+
+      drawOuterGlassRing(ctx);
+      drawGlassReflection(ctx);
+    }
+
+    function drawSpeedDial(ctx) {
+      ctx.clearRect(0, 0, gaugeSize, gaugeSize);
+      drawDialBase(ctx);
+
+      for (let s = minSpeed; s <= maxSpeed; s += 5) {
+        const angle = Math.PI * (0.75 + 1.5 * (s - minSpeed) / (maxSpeed - minSpeed));
+        const isMajor = s % 20 === 0;
+        const isMedium = s % 10 === 0;
+        const len = isMajor ? radius * 0.1 : (isMedium ? radius * 0.06 : radius * 0.03);
+        const inner = radius - len;
+        const outer = radius - 2;
+
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner);
+        ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer);
+        ctx.strokeStyle = "#ccc";
+        ctx.lineWidth = isMajor ? 2 : 1;
+        ctx.stroke();
+
+        if (isMajor) {
+          const adjust = s >= 100 ? radius * 0.01 : 0;
+          const tx = cx + Math.cos(angle) * (radius - radius * 0.24 - adjust);
+          const ty = cy + Math.sin(angle) * (radius - radius * 0.24 - adjust);
+          ctx.fillStyle = "white";
+          ctx.font = `${radius * 0.12}px Roboto`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(s.toString(), tx, ty);
+        }
+      }
+
+      ctx.fillStyle = "#aaa";
+      ctx.font = `${radius * 0.09}px Roboto`;
+      ctx.fillText("km/h", cx, cy + radius * 0.52);
+
+      drawOuterGlassRing(ctx);
+      drawGlassReflection(ctx);
+    }
+
+    function drawNeedle(value, minVal, maxVal, subText, ctx) {
+      const clamped = Math.min(Math.max(value, minVal), maxVal);
+      const angle = Math.PI * (0.75 + 1.5 * (clamped - minVal) / (maxVal - minVal));
+      const x = cx + Math.cos(angle) * (radius - 10);
+      const y = cy + Math.sin(angle) * (radius - 10);
+
+      ctx.clearRect(0, 0, gaugeSize, gaugeSize);
+
+      if (subText !== "") {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.font = `${radius * 0.2}px Roboto`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(subText, cx, cy + radius * 0.78);
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.4)";
+      ctx.lineWidth = 4;
+      ctx.shadowColor = "rgba(0, 0, 0, 0.8)";
+      ctx.shadowBlur = 6;
+      ctx.stroke();
+      ctx.restore();
+
+      const grad = ctx.createLinearGradient(cx, cy, x, y);
+      grad.addColorStop(0, "rgba(255, 0, 0, 1)");
+      grad.addColorStop(1, "rgba(255, 0, 0, 0.3)");
+
+      ctx.save();
+      ctx.shadowColor = "rgba(255, 0, 0, 0.6)";
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 0.04, 0, 2 * Math.PI);
+      ctx.fillStyle = "black";
+      ctx.fill();
+      ctx.strokeStyle = "red";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function renderNeedles() {
+      drawNeedle(currentRpm, minRpm, maxRpm, currentGear, rpmNeedleCtx);
+      drawNeedle(currentSpeed, minSpeed, maxSpeed, String(Math.round(currentSpeed)), speedNeedleCtx);
+    }
+
+    function animate() {
+      if (!animating) return;
+
+      let stillMoving = false;
+
+      if (Math.abs(targetRpm - currentRpm) < 0.01) {
+        currentRpm = targetRpm;
+      } else {
+        currentRpm += (targetRpm - currentRpm) * 0.15;
+        stillMoving = true;
+      }
+
+      if (Math.abs(targetSpeed - currentSpeed) < 0.5) {
+        currentSpeed = targetSpeed;
+      } else {
+        currentSpeed += (targetSpeed - currentSpeed) * 0.3;
+        stillMoving = true;
+      }
+
+      renderNeedles();
+
+      if (stillMoving) {
+        requestAnimationFrame(animate);
+      } else {
+        animating = false;
+      }
+    }
+
+    function startAnimation() {
+      if (!animating) {
+        animating = true;
+        requestAnimationFrame(animate);
+      }
+    }
+
+    window.cockpit = {
+      setRpm(rpm) {
+        targetRpm = Math.max(0, Math.min(8000, rpm)) / 1000;
+        startAnimation();
+      },
+      setSpeed(kmh) {
+        targetSpeed = Math.max(0, Math.min(maxSpeed, kmh));
+        startAnimation();
+      },
+      setGear(gear) {
+        currentGear = String(gear);
+        renderNeedles();
+      }
+    };
+
+    async function waitForFont(name) {
+      if (document.fonts?.load) {
+        await document.fonts.load(`12px '${name}'`);
+        await document.fonts.ready;
+      } else {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+    }
+
+    (async () => {
+      await waitForFont("Roboto");
+      setupCanvas(rpmBgCanvas);
+      setupCanvas(rpmNeedleCanvas);
+      setupCanvas(speedBgCanvas);
+      setupCanvas(speedNeedleCanvas);
+      drawRpmDial(rpmBgCtx);
+      drawSpeedDial(speedBgCtx);
+      renderNeedles();
+    })();
+  </script>
+</body>
+</html>

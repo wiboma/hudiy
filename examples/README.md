@@ -4,6 +4,8 @@ This directory contains example projects demonstrating how to use the Hudiy API.
 
 Examples are provided in both **Python** and **HTML/JavaScript**.
 
+It is recommended to use the latest version of Hudiy to ensure compatibility with the examples.
+
 ## HTML/JavaScript
 
 **HTML/JavaScript** examples located in the `api/js` directory must be accessed via an HTTP server.
@@ -28,8 +30,11 @@ If your HTML/JavaScript does not refresh after changes, consider removing the ca
 
 ## Python
 
-For Python examples, please install the required dependencies using the `requirements.txt` file.
+For Python examples, please install the required dependencies using:
 
+```bash
+sudo apt install -y python3-protobuf python3-websocket
+```
 
 To generate Python files from the Api.proto definition, you need to install the Protocol Buffers compiler:
 

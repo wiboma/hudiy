@@ -51,11 +51,17 @@ class EventHandler(ClientEventHandler):
         self._timer = threading.Timer(30, self.show_toast, [client])
         self._timer.start()
 
-    def get_toast_channel_id(self):
-        return self._toast_channel_id
+    def on_disconnected(self, client):
+        if self._timer is not None:
+            self._timer.cancel()
+            self._timer = None
 
-    def get_timer(self):
-        return self._timer
+        if self._toast_channel_id is not None:
+            unregister_toast_channel = hudiy_api.UnregisterToastChannel()
+            unregister_toast_channel.id = self._toast_channel_id
+            client.send(hudiy_api.MESSAGE_UNREGISTER_TOAST_CHANNEL, 0,
+                        unregister_toast_channel.SerializeToString())
+            self._toast_channel_id = None
 
 
 def main():
@@ -63,24 +69,6 @@ def main():
     event_handler = EventHandler()
     client.set_event_handler(event_handler)
     client.connect('127.0.0.1', 44405)
-
-    active = True
-    while active:
-        try:
-            active = client.wait_for_message()
-        except KeyboardInterrupt:
-            break
-
-    if event_handler.get_timer() is not None:
-        event_handler.get_timer().cancel()
-
-    if event_handler.get_toast_channel_id() is not None:
-        unregister_toast_channel = hudiy_api.UnregisterToastChannel()
-        unregister_toast_channel.id = event_handler.get_toast_channel_id()
-        client.send(hudiy_api.MESSAGE_UNREGISTER_TOAST_CHANNEL, 0,
-                    unregister_toast_channel.SerializeToString())
-
-    client.disconnect()
 
 
 if __name__ == "__main__":

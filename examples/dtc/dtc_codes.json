@@ -1,0 +1,346 @@
+{
+    "P0010": {
+        "name": "Camshaft Position Actuator Circuit (Bank 1)",
+        "description": "The ECU detected a malfunction in the intake camshaft position actuator (VVT solenoid) electrical circuit on Bank 1. Check wiring, connector, oil level/quality, and the VVT solenoid."
+    },
+    "P0011": {
+        "name": "Camshaft Position Timing Over-Advanced (Bank 1)",
+        "description": "The intake camshaft timing on Bank 1 is more advanced than commanded by the ECU. Common causes include dirty or low engine oil, a stuck VVT solenoid, or timing chain wear."
+    },
+    "P0014": {
+        "name": "Exhaust Camshaft Position Timing Over-Advanced (Bank 1)",
+        "description": "The exhaust camshaft timing on Bank 1 is over-advanced relative to the target angle. Inspect engine oil condition, exhaust VVT solenoid, and cam phaser operation."
+    },
+    "P0016": {
+        "name": "Crankshaft / Camshaft Position Correlation (Bank 1 Sensor A)",
+        "description": "The crankshaft and intake camshaft signals are out of expected alignment on Bank 1. Inspect timing belt/chain tension, reluctor rings, and position sensors."
+    },
+    "P0030": {
+        "name": "HO2S Heater Control Circuit (Bank 1 Sensor 1)",
+        "description": "Fault detected in the heater circuit of the upstream oxygen sensor on Bank 1. Check the O2 sensor heater element resistance, fuse, and wiring harness."
+    },
+    "P0036": {
+        "name": "HO2S Heater Control Circuit (Bank 1 Sensor 2)",
+        "description": "Fault detected in the heater circuit of the downstream oxygen sensor on Bank 1. Inspect the sensor heater circuit, connectors, and blown fuses."
+    },
+    "P0087": {
+        "name": "Fuel Rail / System Pressure Too Low",
+        "description": "Measured fuel rail pressure is below the ECU target. Possible causes include a weak fuel pump, clogged fuel filter, faulty pressure regulator, or fuel leak."
+    },
+    "P0088": {
+        "name": "Fuel Rail / System Pressure Too High",
+        "description": "Measured fuel rail pressure exceeds the ECU specification. Inspect the fuel pressure regulator, fuel rail pressure sensor, and return line restrictions."
+    },
+    "P0100": {
+        "name": "Mass or Volume Air Flow Circuit Malfunction",
+        "description": "Electrical fault detected in the Mass Air Flow (MAF) sensor circuit. Check MAF connector, wiring, power supply, and the sensor element."
+    },
+    "P0101": {
+        "name": "Mass or Volume Air Flow Circuit Range/Performance",
+        "description": "The MAF sensor signal is outside the expected range for current engine speed and throttle position. Check for intake air leaks, dirty MAF sensor, or clogged air filter."
+    },
+    "P0102": {
+        "name": "Mass or Volume Air Flow Circuit Low Input",
+        "description": "The MAF sensor signal voltage or frequency is lower than expected. Inspect for open circuits, short to ground, intake leaks, or a failed MAF sensor."
+    },
+    "P0106": {
+        "name": "Manifold Absolute Pressure (MAP) Range/Performance",
+        "description": "The MAP sensor reading does not correlate with throttle position and engine load. Inspect vacuum lines, intake manifold leaks, and the MAP sensor."
+    },
+    "P0113": {
+        "name": "Intake Air Temperature (IAT) Sensor 1 Circuit High",
+        "description": "The IAT sensor voltage is above normal, typically indicating an open circuit, disconnected sensor, or faulty IAT thermistor."
+    },
+    "P0115": {
+        "name": "Engine Coolant Temperature (ECT) Circuit Malfunction",
+        "description": "The ECU detected an electrical issue in the coolant temperature sensor circuit. Check sensor wiring, connector corrosion, and ECT resistance."
+    },
+    "P0118": {
+        "name": "Engine Coolant Temperature Sensor 1 Circuit High",
+        "description": "Coolant temperature sensor signal voltage is too high (reading extremely cold). Common causes are an open circuit, unplugged connector, or faulty ECT sensor."
+    },
+    "P0120": {
+        "name": "Throttle/Pedal Position Sensor A Circuit",
+        "description": "Electrical fault in Throttle Position Sensor (TPS) circuit A. Inspect throttle body connector, wiring harness, and sensor tracks."
+    },
+    "P0121": {
+        "name": "Throttle/Pedal Position Sensor A Range/Performance",
+        "description": "TPS A signal does not match expected throttle angle or airflow. Check for throttle body carbon buildup, wiring issues, or worn sensor."
+    },
+    "P0128": {
+        "name": "Coolant Thermostat Below Regulating Temperature",
+        "description": "Engine coolant did not reach normal operating temperature within the expected time after startup. Usually caused by a thermostat stuck open or a faulty ECT sensor."
+    },
+    "P0130": {
+        "name": "O2 Sensor Circuit (Bank 1 Sensor 1)",
+        "description": "Malfunction in the upstream oxygen sensor signal circuit on Bank 1. Check exhaust leaks before the sensor, wiring, and sensor operation."
+    },
+    "P0131": {
+        "name": "O2 Sensor Circuit Low Voltage (Bank 1 Sensor 1)",
+        "description": "Upstream O2 sensor on Bank 1 is reading persistently lean (low voltage). Check for vacuum leaks, low fuel pressure, wiring short to ground, or a failing sensor."
+    },
+    "P0133": {
+        "name": "O2 Sensor Circuit Slow Response (Bank 1 Sensor 1)",
+        "description": "The upstream oxygen sensor on Bank 1 switches between rich and lean slower than specified. Often caused by an aging/contaminated O2 sensor or exhaust leak."
+    },
+    "P0134": {
+        "name": "O2 Sensor Circuit No Activity Detected (Bank 1 Sensor 1)",
+        "description": "No signal switching detected from Bank 1 Sensor 1. Check the sensor connector, heater circuit, wiring continuity, and replace the sensor if dead."
+    },
+    "P0135": {
+        "name": "O2 Sensor Heater Circuit (Bank 1 Sensor 1)",
+        "description": "Fault in the internal heater circuit of the Bank 1 upstream O2 sensor. Verify heater resistance, fuse, and power/ground supply."
+    },
+    "P0141": {
+        "name": "O2 Sensor Heater Circuit (Bank 1 Sensor 2)",
+        "description": "Fault in the heater circuit of the Bank 1 downstream O2 sensor. Inspect sensor wiring under the vehicle for heat or road damage."
+    },
+    "P0171": {
+        "name": "System Too Lean (Bank 1)",
+        "description": "The ECU is adding excessive fuel trim to compensate for a lean air-fuel mixture on Bank 1. Check for vacuum/intake leaks, dirty MAF sensor, PCV valve, or weak fuel delivery."
+    },
+    "P0172": {
+        "name": "System Too Rich (Bank 1)",
+        "description": "The ECU is removing excessive fuel trim due to a rich mixture on Bank 1. Possible causes include leaking fuel injectors, high fuel pressure, faulty MAF/O2 sensor, or stuck purge valve."
+    },
+    "P0174": {
+        "name": "System Too Lean (Bank 2)",
+        "description": "Air-fuel mixture is too lean on Bank 2. Inspect intake manifold gaskets, vacuum hoses, MAF sensor, and fuel pressure."
+    },
+    "P0175": {
+        "name": "System Too Rich (Bank 2)",
+        "description": "Air-fuel mixture is too rich on Bank 2. Check for leaking injectors, faulty O2 sensor, excessive fuel pressure, or EVAP purge valve stuck open."
+    },
+    "P0190": {
+        "name": "Fuel Rail Pressure Sensor Circuit",
+        "description": "Electrical malfunction in the fuel rail pressure sensor circuit. Inspect connector, wiring, and sensor output."
+    },
+    "P0201": {
+        "name": "Injector Circuit / Open - Cylinder 1",
+        "description": "ECU detected an open or short in the Cylinder 1 fuel injector control circuit. Check injector coil resistance, connector pins, and wiring."
+    },
+    "P0202": {
+        "name": "Injector Circuit / Open - Cylinder 2",
+        "description": "ECU detected an open or short in the Cylinder 2 fuel injector control circuit. Check injector coil resistance, connector pins, and wiring."
+    },
+    "P0203": {
+        "name": "Injector Circuit / Open - Cylinder 3",
+        "description": "ECU detected an open or short in the Cylinder 3 fuel injector control circuit. Check injector coil resistance, connector pins, and wiring."
+    },
+    "P0204": {
+        "name": "Injector Circuit / Open - Cylinder 4",
+        "description": "ECU detected an open or short in the Cylinder 4 fuel injector control circuit. Check injector coil resistance, connector pins, and wiring."
+    },
+    "P0234": {
+        "name": "Turbocharger / Supercharger Overboost Condition",
+        "description": "Intake boost pressure exceeded the maximum allowed limit. Inspect the wastegate actuator, boost control solenoid, vacuum hoses, and MAP/boost sensor."
+    },
+    "P0299": {
+        "name": "Turbocharger / Supercharger Underboost Condition",
+        "description": "Actual boost pressure is significantly lower than requested by the ECU. Check for boost/intercooler hose leaks, faulty diverter valve, stuck wastegate, or worn turbocharger."
+    },
+    "P0300": {
+        "name": "Random / Multiple Cylinder Misfire Detected",
+        "description": "Misfires are occurring across multiple cylinders without a single isolated source. Check spark plugs, ignition coils, vacuum leaks, fuel pressure, and compression."
+    },
+    "P0301": {
+        "name": "Cylinder 1 Misfire Detected",
+        "description": "Engine misfire isolated to Cylinder 1. Inspect Cylinder 1 spark plug, ignition coil, fuel injector, and cylinder compression."
+    },
+    "P0302": {
+        "name": "Cylinder 2 Misfire Detected",
+        "description": "Engine misfire isolated to Cylinder 2. Inspect Cylinder 2 spark plug, ignition coil, fuel injector, and cylinder compression."
+    },
+    "P0303": {
+        "name": "Cylinder 3 Misfire Detected",
+        "description": "Engine misfire isolated to Cylinder 3. Inspect Cylinder 3 spark plug, ignition coil, fuel injector, and cylinder compression."
+    },
+    "P0304": {
+        "name": "Cylinder 4 Misfire Detected",
+        "description": "Engine misfire isolated to Cylinder 4. Inspect Cylinder 4 spark plug, ignition coil, fuel injector, and cylinder compression."
+    },
+    "P0305": {
+        "name": "Cylinder 5 Misfire Detected",
+        "description": "Engine misfire isolated to Cylinder 5. Inspect Cylinder 5 spark plug, ignition coil, fuel injector, and cylinder compression."
+    },
+    "P0306": {
+        "name": "Cylinder 6 Misfire Detected",
+        "description": "Engine misfire isolated to Cylinder 6. Inspect Cylinder 6 spark plug, ignition coil, fuel injector, and cylinder compression."
+    },
+    "P0325": {
+        "name": "Knock Sensor 1 Circuit (Bank 1)",
+        "description": "Electrical fault in the Knock Sensor 1 circuit. Check wiring harness, connector, sensor torque, and replace the sensor if open or shorted."
+    },
+    "P0335": {
+        "name": "Crankshaft Position Sensor A Circuit",
+        "description": "No or erratic signal from Crankshaft Position (CKP) sensor A. May cause hard starting or stalling. Check sensor gap, reluctor wheel, wiring, and sensor."
+    },
+    "P0340": {
+        "name": "Camshaft Position Sensor A Circuit (Bank 1)",
+        "description": "Fault detected in the Camshaft Position (CMP) sensor A circuit on Bank 1. Inspect sensor connector, wiring, timing alignment, and CMP sensor."
+    },
+    "P0401": {
+        "name": "Exhaust Gas Recirculation (EGR) Flow Insufficient",
+        "description": "Measured EGR flow is lower than expected. Common causes include carbon-clogged EGR valve or passages, faulty EGR valve, or defective DPFE/MAP sensor."
+    },
+    "P0402": {
+        "name": "Exhaust Gas Recirculation (EGR) Flow Excessive",
+        "description": "Measured EGR flow is higher than commanded, often causing rough idle. Check for an EGR valve stuck open or faulty control solenoid."
+    },
+    "P0404": {
+        "name": "EGR Control Circuit Range/Performance",
+        "description": "The EGR valve position does not match the ECU command. Clean or replace the EGR valve and verify connector wiring."
+    },
+    "P0411": {
+        "name": "Secondary Air Injection System Incorrect Flow",
+        "description": "Insufficient airflow detected during cold-start secondary air injection test. Inspect the SAI pump, combi valve, vacuum hoses, and fuse/relay."
+    },
+    "P0420": {
+        "name": "Catalyst System Efficiency Below Threshold (Bank 1)",
+        "description": "The Bank 1 catalytic converter is not reducing exhaust emissions as effectively as required. Check for exhaust leaks, faulty downstream/upstream O2 sensors, or a degraded catalyst."
+    },
+    "P0430": {
+        "name": "Catalyst System Efficiency Below Threshold (Bank 2)",
+        "description": "The Bank 2 catalytic converter efficiency has dropped below threshold. Inspect exhaust leaks, Bank 2 O2 sensors, and catalyst health."
+    },
+    "P0440": {
+        "name": "Evaporative Emission (EVAP) System Malfunction",
+        "description": "General fault detected in the EVAP vapor recovery system. Start by checking the fuel cap seal, then inspect EVAP hoses, purge valve, and vent valve."
+    },
+    "P0441": {
+        "name": "EVAP System Incorrect Purge Flow",
+        "description": "EVAP purge flow does not match ECU expectations. Check the purge solenoid valve, vacuum lines, and charcoal canister."
+    },
+    "P0442": {
+        "name": "EVAP System Leak Detected (Small Leak)",
+        "description": "A small vapor leak was detected in the EVAP system. Commonly caused by a loose or worn gas cap, cracked rubber hoses, or a leaking purge/vent valve."
+    },
+    "P0446": {
+        "name": "EVAP System Vent Control Circuit",
+        "description": "Fault in the EVAP canister vent valve control circuit. Inspect vent solenoid wiring, connector, and check if the vent filter is obstructed."
+    },
+    "P0455": {
+        "name": "EVAP System Leak Detected (Large Leak)",
+        "description": "A large vapor leak or no vacuum build-up was detected in the EVAP system. Verify the fuel cap is tight and inspect EVAP lines and canister."
+    },
+    "P0456": {
+        "name": "EVAP System Leak Detected (Very Small Leak)",
+        "description": "A very small leak (~0.5 mm) was detected in the EVAP system. Check the fuel cap gasket, purge valve seal, and smoke-test EVAP lines if persistent."
+    },
+    "P0480": {
+        "name": "Cooling Fan 1 Control Circuit",
+        "description": "Electrical fault in Cooling Fan 1 control circuit. Check fan relay, fuse, wiring, and cooling fan control module."
+    },
+    "P0500": {
+        "name": "Vehicle Speed Sensor (VSS) A Malfunction",
+        "description": "Invalid or missing vehicle speed signal. Check wheel speed / transmission output speed sensor, wiring, and ABS module communication."
+    },
+    "P0505": {
+        "name": "Idle Air Control (IAC) System",
+        "description": "Idle speed cannot be regulated to target RPM. Check for vacuum leaks, dirty throttle body, or a faulty IAC valve."
+    },
+    "P0507": {
+        "name": "Idle Air Control System RPM Higher Than Expected",
+        "description": "Engine idle speed is higher than the ECU target. Common causes include intake/vacuum leaks, dirty electronic throttle body, or PCV valve stuck open."
+    },
+    "P0562": {
+        "name": "System Voltage Low",
+        "description": "Battery or charging system voltage dropped below normal operating threshold. Test battery health, alternator output, and ground straps."
+    },
+    "P0563": {
+        "name": "System Voltage High",
+        "description": "Charging system voltage exceeded safe limits. Inspect the alternator voltage regulator and battery connections."
+    },
+    "P0600": {
+        "name": "Serial Communication Link Malfunction",
+        "description": "Internal or external serial communication error detected by the ECU. Check power/ground supplies, CAN bus wiring, and related control modules."
+    },
+    "P0700": {
+        "name": "Transmission Control System (MIL Request)",
+        "description": "The Transmission Control Module (TCM) detected a fault and requested the Check Engine Light. Scan the TCM for specific transmission DTCs."
+    },
+    "P0715": {
+        "name": "Input / Turbine Speed Sensor A Circuit",
+        "description": "Fault in the transmission input shaft speed sensor circuit. Inspect wiring, connector, transmission fluid condition, and sensor."
+    },
+    "P0720": {
+        "name": "Output Speed Sensor Circuit",
+        "description": "Fault in the transmission output shaft speed sensor circuit. Check sensor wiring, connector, and sensor resistance."
+    },
+    "P0741": {
+        "name": "Torque Converter Clutch Circuit Performance / Stuck Off",
+        "description": "Torque converter clutch (TCC) is not locking up as commanded. Check ATF fluid level/condition, TCC solenoid, and valve body."
+    },
+    "P2004": {
+        "name": "Intake Manifold Runner Control Stuck Open (Bank 1)",
+        "description": "The intake manifold swirl/tumble flaps on Bank 1 are stuck in the open position. Inspect vacuum actuator, linkage, carbon buildup, and position sensor."
+    },
+    "P2015": {
+        "name": "Intake Manifold Runner Position Sensor Range/Performance",
+        "description": "Intake manifold flap position sensor reading is out of range. Common causes are worn actuator linkages, carbon deposits, or faulty position sensor."
+    },
+    "P2187": {
+        "name": "System Too Lean at Idle (Bank 1)",
+        "description": "Fuel mixture is lean specifically at idle on Bank 1. Typical causes are vacuum leaks, cracked PCV diaphragm, or leaking intake seals."
+    },
+    "P2188": {
+        "name": "System Too Rich at Idle (Bank 1)",
+        "description": "Fuel mixture is rich at idle on Bank 1. Check high-pressure fuel pump seals, leaking injectors, or faulty purge valve."
+    },
+    "P2270": {
+        "name": "O2 Sensor Signal Biased/Stuck Lean (Bank 1 Sensor 2)",
+        "description": "Downstream oxygen sensor on Bank 1 stays lean when expected to switch. Check for exhaust leaks near the sensor, wiring, or a failing O2 sensor."
+    },
+    "P242F": {
+        "name": "Diesel Particulate Filter Restriction - Ash Accumulation",
+        "description": "DPF differential pressure indicates excessive soot or ash buildup. Check DPF pressure sensor, regeneration history, and perform service regeneration or cleaning."
+    },
+    "C0035": {
+        "name": "Left Front Wheel Speed Sensor Circuit",
+        "description": "ABS module detected an electrical or signal fault from the left front wheel speed sensor. Check sensor wiring, tone ring, and sensor air gap."
+    },
+    "C0040": {
+        "name": "Right Front Wheel Speed Sensor Circuit",
+        "description": "ABS module detected an electrical or signal fault from the right front wheel speed sensor. Check sensor wiring, tone ring, and sensor."
+    },
+    "C0045": {
+        "name": "Left Rear Wheel Speed Sensor Circuit",
+        "description": "ABS module detected a fault in the left rear wheel speed sensor circuit. Inspect wiring harness, connector, and reluctor ring."
+    },
+    "C0050": {
+        "name": "Right Rear Wheel Speed Sensor Circuit",
+        "description": "ABS module detected a fault in the right rear wheel speed sensor circuit. Inspect wiring harness, connector, and reluctor ring."
+    },
+    "B0001": {
+        "name": "Driver Frontal Stage 1 Deployment Control",
+        "description": "Fault detected in the driver front airbag stage 1 squib circuit. Inspect clockspring, wiring connectors under the steering column, and SRS module."
+    },
+    "B0100": {
+        "name": "Electronic Frontal Sensor 1 Malfunction",
+        "description": "SRS crash sensor 1 communication or circuit fault. Inspect front impact sensor connector and wiring."
+    },
+    "U0001": {
+        "name": "High Speed CAN Communication Bus",
+        "description": "Bus-off or physical layer fault on the High Speed CAN bus. Check CAN-H / CAN-L termination resistance (60 ohms), wiring shorts, and connected modules."
+    },
+    "U0100": {
+        "name": "Lost Communication With ECM / PCM A",
+        "description": "One or more control modules lost CAN communication with the Engine Control Module. Check ECM power/ground fuses and CAN bus wiring."
+    },
+    "U0101": {
+        "name": "Lost Communication With TCM",
+        "description": "Lost CAN bus communication with the Transmission Control Module. Inspect TCM power supply, grounds, and CAN bus lines."
+    },
+    "U0121": {
+        "name": "Lost Communication With Anti-Lock Brake System (ABS)",
+        "description": "Lost CAN communication with the ABS/ESP control module. Check ABS fuse, ground, connector corrosion, and CAN wiring."
+    },
+    "U0140": {
+        "name": "Lost Communication With Body Control Module (BCM)",
+        "description": "Lost CAN communication with the Body Control Module. Inspect BCM power feeds, fuses, and CAN bus wiring."
+    },
+    "U0155": {
+        "name": "Lost Communication With Instrument Panel Cluster (IPC)",
+        "description": "Lost CAN communication with the Instrument Cluster. Check cluster fuse, connector, and CAN lines."
+    }
+}

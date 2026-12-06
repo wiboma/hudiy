@@ -53,15 +53,11 @@ class RawRadioClient:
                                                 "shared_memory")
                 except Exception:
                     pass
-                print(
-                    f"Connected to {self.socket_path}, shm: {self.shm_name}"
-                )
+                print(f"Connected to {self.socket_path}, shm: {self.shm_name}")
                 return
             except FileNotFoundError:
                 self._close_sock()
-                print(
-                    f"{self.shm_name} does not exist"
-                )
+                print(f"{self.shm_name} does not exist")
                 time.sleep(retry_interval)
             except Exception as e:
                 self._close_sock()
@@ -170,9 +166,7 @@ def main() -> None:
         client.set_sample_rate(SAMPLE_RATE)
         client.set_gain(auto_gain=AUTO_GAIN, gain_tenths_db=GAIN_TENTHS_DB)
         client.start_reception()
-        print(
-            f"Starting reception: {FREQUENCY_HZ} Hz, {SAMPLE_RATE} S/s"
-        )
+        print(f"Starting reception: {FREQUENCY_HZ} Hz, {SAMPLE_RATE} S/s")
 
         try:
             while True:

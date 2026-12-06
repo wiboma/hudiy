@@ -10,7 +10,7 @@ from common.Client import Client, ClientEventHandler
 class EventHandler(ClientEventHandler):
 
     def __init__(self):
-        self._id = 0
+        self._id = None
         self._duck = False
         self._timer = None
 
@@ -56,11 +56,18 @@ class EventHandler(ClientEventHandler):
         self._timer = threading.Timer(5, self.toggle_duck, [client])
         self._timer.start()
 
-    def get_audio_focus_receiver_id(self):
-        return self._id
+    def on_disconnected(self, client):
+        if self._timer is not None:
+            self._timer.cancel()
+            self._timer = None
 
-    def get_timer(self):
-        return self._timer
+        if self._id is not None:
+            unregister_audio_focus_receiver = hudiy_api.UnregisterAudioFocusReceiver(
+            )
+            unregister_audio_focus_receiver.id = self._id
+            client.send(hudiy_api.MESSAGE_UNREGISTER_AUDIO_FOCUS_RECEIVER, 0,
+                        unregister_audio_focus_receiver.SerializeToString())
+            self._id = None
 
 
 def main():
@@ -68,26 +75,6 @@ def main():
     event_handler = EventHandler()
     client.set_event_handler(event_handler)
     client.connect('127.0.0.1', 44405)
-
-    active = True
-    while active:
-        try:
-            active = client.wait_for_message()
-        except KeyboardInterrupt:
-            break
-
-    if event_handler.get_timer() is not None:
-        event_handler.get_timer().cancel()
-
-    if event_handler.get_audio_focus_receiver_id() is not None:
-        unregister_audio_focus_receiver = hudiy_api.UnregisterAudioFocusReceiver(
-        )
-        unregister_audio_focus_receiver.id = event_handler.get_audio_focus_receiver_id(
-        )
-        client.send(hudiy_api.MESSAGE_UNREGISTER_AUDIO_FOCUS_RECEIVER, 0,
-                    unregister_audio_focus_receiver.SerializeToString())
-
-    client.disconnect()
 
 
 if __name__ == "__main__":

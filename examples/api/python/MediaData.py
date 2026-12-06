@@ -39,15 +39,6 @@ def main():
     client.set_event_handler(event_handler)
     client.connect('127.0.0.1', 44406, use_websocket=True)
 
-    active = True
-    while active:
-        try:
-            active = client.wait_for_message()
-        except KeyboardInterrupt:
-            break
-
-    client.disconnect()
-
 
 if __name__ == "__main__":
     main()

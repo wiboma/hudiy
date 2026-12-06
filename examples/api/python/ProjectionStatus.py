@@ -22,7 +22,8 @@ class EventHandler(ClientEventHandler):
                     set_status_subscriptions.SerializeToString())
 
     def on_projection_status(self, client, message):
-        print("projection status, active: {}".format(message.active))
+        print("projection status, active: {}, connected: {}".format(
+            message.active, message.connected))
 
 
 def main():
@@ -30,15 +31,6 @@ def main():
     event_handler = EventHandler()
     client.set_event_handler(event_handler)
     client.connect('127.0.0.1', 44405)
-
-    active = True
-    while active:
-        try:
-            active = client.wait_for_message()
-        except KeyboardInterrupt:
-            break
-
-    client.disconnect()
 
 
 if __name__ == "__main__":

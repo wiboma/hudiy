@@ -1,7 +1,6 @@
 import logging
 import threading
 import itertools
-import time
 from queue import Queue, Empty
 from collections import deque
 from flask import Flask, request, jsonify, render_template, abort
@@ -29,13 +28,9 @@ def send_obd_query(pid, req_id):
     query.commands[:] = [pid]
     query.request_code = req_id
 
-    try:
-        with obd_lock:
-            client.send(hudiy_api.MESSAGE_QUERY_OBD_DEVICE_REQUEST, 0,
-                        query.SerializeToString())
-        return True
-    except (OSError, BrokenPipeError):
-        return False
+    with obd_lock:
+        return client.send(hudiy_api.MESSAGE_QUERY_OBD_DEVICE_REQUEST, 0,
+                           query.SerializeToString())
 
 
 @app.route('/<path:page_name>')
@@ -87,16 +82,23 @@ class EventHandler(ClientEventHandler):
 
         parsed_value = None
         if message.result and message.data:
-            try:
-                data = message.data[0]
-                pid_key = f"{(int(data[:2], 16) - 0x40):02x}{data[2:4]}".lower(
-                )
-                parsed_value = data
-                database.setdefault(
-                    pid_key,
-                    deque(maxlen=pid_history_capacity)).append(parsed_value)
-            except Exception:
-                pass
+            for line in message.data[0].splitlines():
+                line = line.strip()
+                if len(line) < 6:
+                    continue
+                try:
+                    mode = int(line[:2], 16)
+                    if mode < 0x40:
+                        continue
+                    int(line, 16)
+                    pid_key = f"{(mode - 0x40):02x}{line[2:4]}".lower()
+                    parsed_value = line
+                    database.setdefault(
+                        pid_key, deque(
+                            maxlen=pid_history_capacity)).append(parsed_value)
+                    break
+                except ValueError:
+                    continue
 
         if queue:
             queue.put(parsed_value)
@@ -113,21 +115,7 @@ def run_api():
 def main():
     threading.Thread(target=run_api, daemon=True).start()
     client.set_event_handler(EventHandler())
-
-    try:
-        while True:
-            try:
-                client.connect('127.0.0.1', 44405)
-                while True:
-                    if not client.wait_for_message():
-                        break
-            except Exception:
-                pass
-            time.sleep(2)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        client.disconnect()
+    client.connect('127.0.0.1', 44405)
 
 
 if __name__ == '__main__':

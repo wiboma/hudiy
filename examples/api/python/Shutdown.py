@@ -4,7 +4,6 @@
 
 import subprocess
 import math
-import time
 import threading
 import common.Api_pb2 as hudiy_api
 from common.Client import Client, ClientEventHandler
@@ -30,8 +29,12 @@ class EventHandler(ClientEventHandler):
         self.stop_shutdown_sequence()
         self._notification_channel_id = None
         self._icon_id = None
+        self._toast_channel_id = None
         self._is_disconnected_state = False
         self._client = None
+
+    def on_disconnected(self, client):
+        self.reset()
 
     def set_icon_visibility(self, visible):
         if self._icon_id is None or self._client is None:
@@ -183,26 +186,7 @@ def main():
     client = Client("auto shutdown script")
     event_handler = EventHandler()
     client.set_event_handler(event_handler)
-
-    try:
-        while True:
-            try:
-                client.connect('127.0.0.1', 44405)
-                while True:
-                    if not client.wait_for_message():
-                        break
-            except Exception as e:
-                print(f"Error: {e}")
-                pass
-
-            event_handler.reset()
-            time.sleep(2)
-
-    except KeyboardInterrupt:
-        pass
-    finally:
-        event_handler.reset()
-        client.disconnect()
+    client.connect('127.0.0.1', 44405)
 
 
 if __name__ == "__main__":

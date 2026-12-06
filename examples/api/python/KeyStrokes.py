@@ -68,8 +68,10 @@ def listen_for_key_events(client):
             key_event.key_type = key_type
 
             key_event.event_type = hudiy_api.KeyEvent.EVENT_TYPE_PRESS
-            client.send(hudiy_api.MESSAGE_KEY_EVENT, 0,
-                        key_event.SerializeToString())
+            if not client.send(hudiy_api.MESSAGE_KEY_EVENT, 0,
+                               key_event.SerializeToString()):
+                print("Not connected to Hudiy")
+                continue
 
             key_event.event_type = hudiy_api.KeyEvent.EVENT_TYPE_RELEASE
             client.send(hudiy_api.MESSAGE_KEY_EVENT, 0,
@@ -78,6 +80,9 @@ def listen_for_key_events(client):
 
 class EventHandler(ClientEventHandler):
 
+    def __init__(self):
+        self._thread = None
+
     def on_hello_response(self, client, message):
         print(
             "received hello response, result: {}, app version: {}.{}, api version: {}.{}"
@@ -85,23 +90,18 @@ class EventHandler(ClientEventHandler):
                     message.app_version.minor, message.api_version.major,
                     message.api_version.minor))
 
-        threading.Thread(target=listen_for_key_events, args=(client, )).start()
+        if self._thread is None:
+            self._thread = threading.Thread(target=listen_for_key_events,
+                                            args=(client, ),
+                                            daemon=True)
+            self._thread.start()
 
 
 def main():
-    client = Client("media data example")
+    client = Client("key strokes example")
     event_handler = EventHandler()
     client.set_event_handler(event_handler)
     client.connect('127.0.0.1', 44405)
-
-    active = True
-    while active:
-        try:
-            active = client.wait_for_message()
-        except KeyboardInterrupt:
-            break
-
-    client.disconnect()
 
 
 if __name__ == "__main__":

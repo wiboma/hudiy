@@ -1,6 +1,5 @@
 import logging
 import threading
-import time
 from flask import Flask, render_template, abort
 from flask_cors import CORS
 from jinja2 import TemplateNotFound
@@ -80,21 +79,7 @@ def run_api():
 def main():
     threading.Thread(target=run_api, daemon=True).start()
     client.set_event_handler(EventHandler())
-
-    try:
-        while True:
-            try:
-                client.connect('127.0.0.1', 44405)
-                while True:
-                    if not client.wait_for_message():
-                        break
-            except Exception:
-                pass
-            time.sleep(2)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        client.disconnect()
+    client.connect('127.0.0.1', 44405)
 
 
 if __name__ == '__main__':

@@ -119,6 +119,9 @@ class EventHandler(ClientEventHandler):
 
         self._client = client
 
+    def on_disconnected(self, client):
+        self._client = None
+
     def _dispatch_key_event(self, key_type, event_type):
         if not self._client: return
         key_event = hudiy_api.KeyEvent()
@@ -280,21 +283,9 @@ def main():
     client.set_event_handler(event_handler)
 
     try:
-        while True:
-            try:
-                client.connect('127.0.0.1', 44405)
-                while True:
-                    if not client.wait_for_message():
-                        print("reconnecting...")
-                        break
-            except (ConnectionError, OSError) as exception:
-                print(f"connection error: {exception}. Retrying...")
-                time.sleep(2)
-    except KeyboardInterrupt:
-        pass
+        client.connect('127.0.0.1', 44405)
     finally:
         event_handler.stop()
-        client.disconnect()
 
 
 if __name__ == "__main__":

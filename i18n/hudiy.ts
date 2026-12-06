@@ -103,6 +103,18 @@
         <source>Contrast</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Saturation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sharpness</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sharpness radius</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ApplicationSettings</name>
@@ -255,6 +267,20 @@
     </message>
 </context>
 <context>
+    <name>NavigationLargeNarrowWidget</name>
+    <message>
+        <source>Waiting for destination</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NavigationLargeWideWidget</name>
+    <message>
+        <source>Waiting for destination</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>NavigationMediumNarrowWidget</name>
     <message>
         <source>Waiting for destination</source>
@@ -262,7 +288,21 @@
     </message>
 </context>
 <context>
+    <name>NavigationMediumWideWidget</name>
+    <message>
+        <source>Waiting for destination</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>NavigationSmallNarrowWidget</name>
+    <message>
+        <source>Waiting for destination</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>NavigationSmallWideWidget</name>
     <message>
         <source>Waiting for destination</source>
         <translation type="unfinished"></translation>

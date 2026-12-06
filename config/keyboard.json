@@ -1,0 +1,1423 @@
+{
+    "defaultLanguage": "en",
+    "languages": [
+        {
+            "id": "en",
+            "fontFamily": "Roboto",
+            "layers": {
+                "lower": [
+                    [
+                        {
+                            "label": "q",
+                            "text": "q",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "w",
+                            "text": "w",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "e",
+                            "text": "e",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "r",
+                            "text": "r",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "t",
+                            "text": "t",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "y",
+                            "text": "y",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "u",
+                            "text": "u",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "i",
+                            "text": "i",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "o",
+                            "text": "o",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "p",
+                            "text": "p",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "a",
+                            "text": "a",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "s",
+                            "text": "s",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "d",
+                            "text": "d",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "f",
+                            "text": "f",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "g",
+                            "text": "g",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "h",
+                            "text": "h",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "j",
+                            "text": "j",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "k",
+                            "text": "k",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "l",
+                            "text": "l",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "icon": "keyboard_capslock",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "SHIFT",
+                            "weight": 1.5
+                        },
+                        {
+                            "label": "z",
+                            "text": "z",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "x",
+                            "text": "x",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "c",
+                            "text": "c",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "v",
+                            "text": "v",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "b",
+                            "text": "b",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "n",
+                            "text": "n",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "m",
+                            "text": "m",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "keyboard_return",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "ENTER",
+                            "weight": 1.5
+                        }
+                    ],
+                    [
+                        {
+                            "label": "?123",
+                            "type": "LAYER",
+                            "target": "symbols",
+                            "weight": 1.5
+                        },
+                        {
+                            "label": "EN",
+                            "type": "TOGGLE_LANGUAGE",
+                            "weight": 1.2
+                        },
+                        {
+                            "label": ",",
+                            "text": ",",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "space_bar",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "SPACE",
+                            "weight": 4.0
+                        },
+                        {
+                            "label": ".",
+                            "text": ".",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "backspace",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "BACKSPACE",
+                            "weight": 1.5
+                        },
+                        {
+                            "icon": "keyboard_hide",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "HIDE",
+                            "weight": 1.2
+                        }
+                    ]
+                ],
+                "upper": [
+                    [
+                        {
+                            "label": "Q",
+                            "text": "Q",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "W",
+                            "text": "W",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "E",
+                            "text": "E",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "R",
+                            "text": "R",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "T",
+                            "text": "T",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "Y",
+                            "text": "Y",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "U",
+                            "text": "U",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "I",
+                            "text": "I",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "O",
+                            "text": "O",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "P",
+                            "text": "P",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "A",
+                            "text": "A",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "S",
+                            "text": "S",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "D",
+                            "text": "D",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "F",
+                            "text": "F",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "G",
+                            "text": "G",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "H",
+                            "text": "H",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "J",
+                            "text": "J",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "K",
+                            "text": "K",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "L",
+                            "text": "L",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "icon": "keyboard_capslock",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "SHIFT",
+                            "weight": 1.5
+                        },
+                        {
+                            "label": "Z",
+                            "text": "Z",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "X",
+                            "text": "X",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "C",
+                            "text": "C",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "V",
+                            "text": "V",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "B",
+                            "text": "B",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "N",
+                            "text": "N",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "M",
+                            "text": "M",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "keyboard_return",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "ENTER",
+                            "weight": 1.5
+                        }
+                    ],
+                    [
+                        {
+                            "label": "?123",
+                            "type": "LAYER",
+                            "target": "symbols",
+                            "weight": 1.5
+                        },
+                        {
+                            "label": "EN",
+                            "type": "TOGGLE_LANGUAGE",
+                            "weight": 1.2
+                        },
+                        {
+                            "label": ",",
+                            "text": ",",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "space_bar",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "SPACE",
+                            "weight": 4.0
+                        },
+                        {
+                            "label": ".",
+                            "text": ".",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "backspace",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "BACKSPACE",
+                            "weight": 1.5
+                        },
+                        {
+                            "icon": "keyboard_hide",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "HIDE",
+                            "weight": 1.2
+                        }
+                    ]
+                ],
+                "symbols": [
+                    [
+                        {
+                            "label": "1",
+                            "text": "1",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "2",
+                            "text": "2",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "3",
+                            "text": "3",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "4",
+                            "text": "4",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "5",
+                            "text": "5",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "6",
+                            "text": "6",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "7",
+                            "text": "7",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "8",
+                            "text": "8",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "9",
+                            "text": "9",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "0",
+                            "text": "0",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "@",
+                            "text": "@",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "#",
+                            "text": "#",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "$",
+                            "text": "$",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "_",
+                            "text": "_",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "&",
+                            "text": "&",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "-",
+                            "text": "-",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "+",
+                            "text": "+",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "(",
+                            "text": "(",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": ")",
+                            "text": ")",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "/",
+                            "text": "/",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "*",
+                            "text": "*",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "\"",
+                            "text": "\"",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "'",
+                            "text": "'",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": ":",
+                            "text": ":",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": ";",
+                            "text": ";",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "!",
+                            "text": "!",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "?",
+                            "text": "?",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "=",
+                            "text": "=",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "keyboard_return",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "ENTER",
+                            "weight": 2.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "ABC",
+                            "type": "LAYER",
+                            "target": "lower",
+                            "weight": 1.5
+                        },
+                        {
+                            "icon": "keyboard_arrow_left",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "LEFT",
+                            "weight": 1.1
+                        },
+                        {
+                            "icon": "keyboard_arrow_right",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "RIGHT",
+                            "weight": 1.1
+                        },
+                        {
+                            "icon": "space_bar",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "SPACE",
+                            "weight": 4.0
+                        },
+                        {
+                            "label": ".",
+                            "text": ".",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "backspace",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "BACKSPACE",
+                            "weight": 1.5
+                        },
+                        {
+                            "icon": "keyboard_hide",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "HIDE",
+                            "weight": 1.2
+                        }
+                    ]
+                ],
+                "numeric": [
+                    [
+                        {
+                            "label": "1",
+                            "text": "1",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "2",
+                            "text": "2",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "3",
+                            "text": "3",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "-",
+                            "text": "-",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "4",
+                            "text": "4",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "5",
+                            "text": "5",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "6",
+                            "text": "6",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "+",
+                            "text": "+",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "7",
+                            "text": "7",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "8",
+                            "text": "8",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "9",
+                            "text": "9",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "keyboard_return",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "ENTER",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "ABC",
+                            "type": "LAYER",
+                            "target": "lower",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "0",
+                            "text": "0",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": ".",
+                            "text": ".",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "backspace",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "BACKSPACE",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "keyboard_hide",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "HIDE",
+                            "weight": 1.0
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "pl",
+            "fontFamily": "Roboto",
+            "layers": {
+                "lower": [
+                    [
+                        {
+                            "label": "q",
+                            "text": "q",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "w",
+                            "text": "w",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "e",
+                            "text": "e",
+                            "alt": [
+                                "ę"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "r",
+                            "text": "r",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "t",
+                            "text": "t",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "y",
+                            "text": "y",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "u",
+                            "text": "u",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "i",
+                            "text": "i",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "o",
+                            "text": "o",
+                            "alt": [
+                                "ó"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "p",
+                            "text": "p",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "a",
+                            "text": "a",
+                            "alt": [
+                                "ą"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "s",
+                            "text": "s",
+                            "alt": [
+                                "ś"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "d",
+                            "text": "d",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "f",
+                            "text": "f",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "g",
+                            "text": "g",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "h",
+                            "text": "h",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "j",
+                            "text": "j",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "k",
+                            "text": "k",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "l",
+                            "text": "l",
+                            "alt": [
+                                "ł"
+                            ],
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "icon": "keyboard_capslock",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "SHIFT",
+                            "weight": 1.5
+                        },
+                        {
+                            "label": "z",
+                            "text": "z",
+                            "alt": [
+                                "ż",
+                                "ź"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "x",
+                            "text": "x",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "c",
+                            "text": "c",
+                            "alt": [
+                                "ć"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "v",
+                            "text": "v",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "b",
+                            "text": "b",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "n",
+                            "text": "n",
+                            "alt": [
+                                "ń"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "m",
+                            "text": "m",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "keyboard_return",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "ENTER",
+                            "weight": 1.5
+                        }
+                    ],
+                    [
+                        {
+                            "label": "?123",
+                            "type": "LAYER",
+                            "target": "symbols",
+                            "weight": 1.5
+                        },
+                        {
+                            "label": "PL",
+                            "type": "TOGGLE_LANGUAGE",
+                            "weight": 1.2
+                        },
+                        {
+                            "label": ",",
+                            "text": ",",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "space_bar",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "SPACE",
+                            "weight": 4.0
+                        },
+                        {
+                            "label": ".",
+                            "text": ".",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "backspace",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "BACKSPACE",
+                            "weight": 1.5
+                        },
+                        {
+                            "icon": "keyboard_hide",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "HIDE",
+                            "weight": 1.2
+                        }
+                    ]
+                ],
+                "upper": [
+                    [
+                        {
+                            "label": "Q",
+                            "text": "Q",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "W",
+                            "text": "W",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "E",
+                            "text": "E",
+                            "alt": [
+                                "Ę"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "R",
+                            "text": "R",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "T",
+                            "text": "T",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "Y",
+                            "text": "Y",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "U",
+                            "text": "U",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "I",
+                            "text": "I",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "O",
+                            "text": "O",
+                            "alt": [
+                                "Ó"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "P",
+                            "text": "P",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "A",
+                            "text": "A",
+                            "alt": [
+                                "Ą"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "S",
+                            "text": "S",
+                            "alt": [
+                                "Ś"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "D",
+                            "text": "D",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "F",
+                            "text": "F",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "G",
+                            "text": "G",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "H",
+                            "text": "H",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "J",
+                            "text": "J",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "K",
+                            "text": "K",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "L",
+                            "text": "L",
+                            "alt": [
+                                "Ł"
+                            ],
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "icon": "keyboard_capslock",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "SHIFT",
+                            "weight": 1.5
+                        },
+                        {
+                            "label": "Z",
+                            "text": "Z",
+                            "alt": [
+                                "Ż",
+                                "Ź"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "X",
+                            "text": "X",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "C",
+                            "text": "C",
+                            "alt": [
+                                "Ć"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "V",
+                            "text": "V",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "B",
+                            "text": "B",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "N",
+                            "text": "N",
+                            "alt": [
+                                "Ń"
+                            ],
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "M",
+                            "text": "M",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "keyboard_return",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "ENTER",
+                            "weight": 1.5
+                        }
+                    ],
+                    [
+                        {
+                            "label": "?123",
+                            "type": "LAYER",
+                            "target": "symbols",
+                            "weight": 1.5
+                        },
+                        {
+                            "label": "PL",
+                            "type": "TOGGLE_LANGUAGE",
+                            "weight": 1.2
+                        },
+                        {
+                            "label": ",",
+                            "text": ",",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "space_bar",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "SPACE",
+                            "weight": 4.0
+                        },
+                        {
+                            "label": ".",
+                            "text": ".",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "backspace",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "BACKSPACE",
+                            "weight": 1.5
+                        },
+                        {
+                            "icon": "keyboard_hide",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "HIDE",
+                            "weight": 1.2
+                        }
+                    ]
+                ],
+                "symbols": [
+                    [
+                        {
+                            "label": "1",
+                            "text": "1",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "2",
+                            "text": "2",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "3",
+                            "text": "3",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "4",
+                            "text": "4",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "5",
+                            "text": "5",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "6",
+                            "text": "6",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "7",
+                            "text": "7",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "8",
+                            "text": "8",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "9",
+                            "text": "9",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "0",
+                            "text": "0",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "@",
+                            "text": "@",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "#",
+                            "text": "#",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "$",
+                            "text": "$",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "_",
+                            "text": "_",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "&",
+                            "text": "&",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "-",
+                            "text": "-",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "+",
+                            "text": "+",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "(",
+                            "text": "(",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": ")",
+                            "text": ")",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "/",
+                            "text": "/",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "*",
+                            "text": "*",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "\"",
+                            "text": "\"",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "'",
+                            "text": "'",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": ":",
+                            "text": ":",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": ";",
+                            "text": ";",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "!",
+                            "text": "!",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "?",
+                            "text": "?",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "=",
+                            "text": "=",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "keyboard_return",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "ENTER",
+                            "weight": 2.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "ABC",
+                            "type": "LAYER",
+                            "target": "lower",
+                            "weight": 1.5
+                        },
+                        {
+                            "icon": "keyboard_arrow_left",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "LEFT",
+                            "weight": 1.1
+                        },
+                        {
+                            "icon": "keyboard_arrow_right",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "RIGHT",
+                            "weight": 1.1
+                        },
+                        {
+                            "icon": "space_bar",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "SPACE",
+                            "weight": 4.0
+                        },
+                        {
+                            "label": ".",
+                            "text": ".",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "backspace",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "BACKSPACE",
+                            "weight": 1.5
+                        },
+                        {
+                            "icon": "keyboard_hide",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "HIDE",
+                            "weight": 1.2
+                        }
+                    ]
+                ],
+                "numeric": [
+                    [
+                        {
+                            "label": "1",
+                            "text": "1",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "2",
+                            "text": "2",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "3",
+                            "text": "3",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "-",
+                            "text": "-",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "4",
+                            "text": "4",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "5",
+                            "text": "5",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "6",
+                            "text": "6",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "+",
+                            "text": "+",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "7",
+                            "text": "7",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "8",
+                            "text": "8",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "9",
+                            "text": "9",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "keyboard_return",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "ENTER",
+                            "weight": 1.0
+                        }
+                    ],
+                    [
+                        {
+                            "label": "ABC",
+                            "type": "LAYER",
+                            "target": "lower",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": "0",
+                            "text": "0",
+                            "weight": 1.0
+                        },
+                        {
+                            "label": ".",
+                            "text": ".",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "backspace",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "BACKSPACE",
+                            "weight": 1.0
+                        },
+                        {
+                            "icon": "keyboard_hide",
+                            "iconFontFamily": "Material Symbols Rounded",
+                            "type": "HIDE",
+                            "weight": 1.0
+                        }
+                    ]
+                ]
+            }
+        }
+    ]
+}

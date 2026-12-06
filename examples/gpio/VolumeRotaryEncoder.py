@@ -1,5 +1,4 @@
 import common.Api_pb2 as hudiy_api
-import time
 from common.Client import Client, ClientEventHandler
 from gpiozero import Button, RotaryEncoder
 
@@ -35,21 +34,7 @@ def main():
     client = Client("volume gpio example")
     event_handler = EventHandler()
     client.set_event_handler(event_handler)
-
-    try:
-        while True:
-            try:
-                client.connect('127.0.0.1', 44405)
-                while True:
-                    if not client.wait_for_message():
-                        break
-            except Exception:
-                pass
-            time.sleep(2)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        client.disconnect()
+    client.connect('127.0.0.1', 44405)
 
 
 if __name__ == "__main__":

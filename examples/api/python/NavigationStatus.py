@@ -27,13 +27,17 @@ class EventHandler(ClientEventHandler):
 
     def on_navigation_maneuver_details(self, client, message):
         print(
-            "navigation maneuver details, description: {}, icon size: {}, side: {}, type: {}, angle: {}"
+            "navigation maneuver details, description: {}, icon size: {}, side: {}, type: {}, angle: {}, roundabout exit: {}"
             .format(message.description, len(message.icon),
                     message.maneuver_side, message.maneuver_type,
-                    message.maneuver_angle))
+                    message.maneuver_angle, message.roundabout_exit_number))
 
     def on_navigation_maneuver_distance(self, client, message):
         print("navigation maneuver distance, label: {}".format(message.label))
+
+    def on_navigation_destination_details(self, client, message):
+        print("navigation destination details, distance: {}, time: {}".format(
+            message.distance_label, message.time_label))
 
 
 def main():
@@ -41,15 +45,6 @@ def main():
     event_handler = EventHandler()
     client.set_event_handler(event_handler)
     client.connect('127.0.0.1', 44405)
-
-    active = True
-    while active:
-        try:
-            active = client.wait_for_message()
-        except KeyboardInterrupt:
-            break
-
-    client.disconnect()
 
 
 if __name__ == "__main__":

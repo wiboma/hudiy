@@ -2,7 +2,6 @@
 #  Copyright (C) Hudiy Project - All Rights Reserved
 #
 
-import threading
 import common.Api_pb2 as hudiy_api
 from common.Client import Client, ClientEventHandler
 
@@ -10,7 +9,7 @@ from common.Client import Client, ClientEventHandler
 class EventHandler(ClientEventHandler):
 
     def __init__(self):
-        self._id = 0
+        self._id = None
 
     def on_hello_response(self, client, message):
         print(
@@ -88,32 +87,21 @@ class EventHandler(ClientEventHandler):
             elif event_type == hudiy_api.AudioFocusMediaKey.AUDIO_FOCUS_MEDIA_KEY_EVENT_TYPE_RELEASE:
                 print("toggle play released")
 
-    def get_audio_focus_receiver_id(self):
-        return self._id
+    def on_disconnected(self, client):
+        if self._id is not None:
+            unregister_audio_focus_receiver = hudiy_api.UnregisterAudioFocusReceiver(
+            )
+            unregister_audio_focus_receiver.id = self._id
+            client.send(hudiy_api.MESSAGE_UNREGISTER_AUDIO_FOCUS_RECEIVER, 0,
+                        unregister_audio_focus_receiver.SerializeToString())
+            self._id = None
 
 
 def main():
-    client = Client("audio focus duck")
+    client = Client("audio focus play")
     event_handler = EventHandler()
     client.set_event_handler(event_handler)
     client.connect('127.0.0.1', 44405)
-
-    active = True
-    while active:
-        try:
-            active = client.wait_for_message()
-        except KeyboardInterrupt:
-            break
-
-    if event_handler.get_audio_focus_receiver_id() is not None:
-        unregister_audio_focus_receiver = hudiy_api.UnregisterAudioFocusReceiver(
-        )
-        unregister_audio_focus_receiver.id = event_handler.get_audio_focus_receiver_id(
-        )
-        client.send(hudiy_api.MESSAGE_UNREGISTER_AUDIO_FOCUS_RECEIVER, 0,
-                    unregister_audio_focus_receiver.SerializeToString())
-
-    client.disconnect()
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ package hudiy.app.api;
 enum Constants {
     // option allow_alias = true;
     API_MAJOR_VERSION = 1;
-    API_MINOR_VERSION = 6;
+    API_MINOR_VERSION = 7;
 }
 
 enum MessageType {
@@ -66,6 +66,16 @@ enum MessageType {
     MESSAGE_SET_THEME_COLORS = 54;
     MESSAGE_SET_AUX_METADATA = 55;
     MESSAGE_AUX_PLAYBACK_EVENT = 56;
+    MESSAGE_SET_AUTOBOX_CLUSTER_DISPLAY_VISIBILITY = 57;
+    MESSAGE_SET_ANDROID_AUTO_CLUSTER_DISPLAY_VISIBILITY = 58;
+    MESSAGE_SET_ANDROID_AUTO_AUXILIARY_DISPLAY_VISIBILITY = 59;
+    MESSAGE_SET_AUTOBOX_CLUSTER_DISPLAY_POSITION = 60;
+    MESSAGE_SET_ANDROID_AUTO_CLUSTER_DISPLAY_POSITION = 61;
+    MESSAGE_SET_ANDROID_AUTO_AUXILIARY_DISPLAY_POSITION = 62;
+    MESSAGE_SET_AUTOBOX_PROJECTION_VISIBILITY = 63;
+    MESSAGE_SET_ANDROID_AUTO_PROJECTION_VISIBILITY = 64;
+    MESSAGE_NAVIGATION_DESTINATION_DETAILS = 65;
+    MESSAGE_SET_CUSTOM_OVERLAY_POSITION = 66;
 }
 
 message Version {
@@ -141,6 +151,9 @@ message SetReverseCameraStatus {
 //     The message will be sent only if Subscription::PROJECTION is present.
 message ProjectionStatus {
     required bool active = 1;
+    optional bool connected = 2;
+    optional bool cluster_active = 3;
+    optional bool auxiliary_active = 4;
 }
 
 enum MediaSource {
@@ -259,6 +272,7 @@ message NavigationManeuverDetails {
     optional NavigationManeuverSide maneuver_side = 3;
     optional NavigationManeuverType maneuver_type = 4;
     optional uint32 maneuver_angle = 5;
+    optional uint32 roundabout_exit_number = 6;
 }
 
 // Id: MESSAGE_NAVIGATION_MANEUVER_DISTANCE
@@ -270,6 +284,20 @@ message NavigationManeuverDistance {
 
     // Label of the maneuver distance (e. g. 5 km)
     required string label = 1;
+}
+
+// Id: MESSAGE_NAVIGATION_DESTINATION_DETAILS
+// Receiver: Client
+// Description:
+//     Updates the distance and time to destination.
+//     The message will be sent only if Subscription::NAVIGATION is present.
+message NavigationDestinationDetails {
+
+    // Label of the distance to destination (e. g. 43.0 km)
+    required string distance_label = 1;
+
+    // Label of the time to destination (e. g. 51 min)
+    required string time_label = 2;
 }
 
 // Id: MESSAGE_REGISTER_STATUS_ICON_REQUEST
@@ -719,6 +747,16 @@ message SetCustomOverlayVisibility {
     required OverlayVisibility visibility = 2;
 }
 
+// Id: MESSAGE_SET_CUSTOM_OVERLAY_POSITION
+// Receiver: Hudiy
+// Description: Controls position of a custom overlay.
+message SetCustomOverlayPosition {
+    // Identifier from config file.
+    required string identifier = 1;
+    optional int32 x = 2;
+    optional int32 y = 3;
+}
+
 // Id: MESSAGE_SET_NAVIGATION_OVERLAY_VISIBILITY
 // Receiver: Hudiy
 // Description: Controls visibility of the built-in navigation overlay.
@@ -898,4 +936,71 @@ message AuxPlaybackEvent {
     }
 
     required PlaybackEventType event_type = 1;
+}
+
+// Id: MESSAGE_SET_AUTOBOX_CLUSTER_DISPLAY_VISIBILITY
+// Receiver: Hudiy
+// Description: Controls visibility of the Autobox cluster display.
+message SetAutoboxClusterDisplayVisibility
+{
+    optional bool visible = 1;
+}
+
+// Id: MESSAGE_SET_ANDROID_AUTO_CLUSTER_DISPLAY_VISIBILITY
+// Receiver: Hudiy
+// Description: Controls visibility of the Android Auto cluster display.
+message SetAndroidAutoClusterDisplayVisibility
+{
+    optional bool visible = 1;
+}
+
+// Id: MESSAGE_SET_ANDROID_AUTO_AUXILIARY_DISPLAY_VISIBILITY
+// Receiver: Hudiy
+// Description: Controls visibility of the Android Auto auxiliary display.
+message SetAndroidAutoAuxiliaryDisplayVisibility
+{
+    optional bool visible = 1;
+}
+
+// Id: MESSAGE_SET_AUTOBOX_CLUSTER_DISPLAY_POSITION
+// Receiver: Hudiy
+// Description: Controls position of the Autobox cluster display.
+message SetAutoboxClusterDisplayPosition
+{
+    optional int32 x = 1;
+    optional int32 y = 2;
+}
+
+// Id: MESSAGE_SET_ANDROID_AUTO_CLUSTER_DISPLAY_POSITION
+// Receiver: Hudiy
+// Description: Controls position of the Android Auto cluster display.
+message SetAndroidAutoClusterDisplayPosition
+{
+    optional int32 x = 1;
+    optional int32 y = 2;
+}
+
+// Id: MESSAGE_SET_ANDROID_AUTO_AUXILIARY_DISPLAY_POSITION
+// Receiver: Hudiy
+// Description: Controls position of the Android Auto auxiliary display.
+message SetAndroidAutoAuxiliaryDisplayPosition
+{
+    optional int32 x = 1;
+    optional int32 y = 2;
+}
+
+// Id: MESSAGE_SET_AUTOBOX_PROJECTION_VISIBILITY
+// Receiver: Hudiy
+// Description: Controls visibility of the Autobox projection.
+message SetAutoboxProjectionVisibility
+{
+    optional bool visible = 1;
+}
+
+// Id: MESSAGE_SET_ANDROID_AUTO_PROJECTION_VISIBILITY
+// Receiver: Hudiy
+// Description: Controls visibility of the Android Auto projection.
+message SetAndroidAutoProjectionVisibility
+{
+    optional bool visible = 1;
 }

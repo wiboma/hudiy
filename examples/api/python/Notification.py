@@ -54,11 +54,18 @@ class EventHandler(ClientEventHandler):
         self._timer = threading.Timer(30, self.show_notification, [client])
         self._timer.start()
 
-    def get_notification_channel_id(self):
-        return self._notification_channel_id
+    def on_disconnected(self, client):
+        if self._timer is not None:
+            self._timer.cancel()
+            self._timer = None
 
-    def get_timer(self):
-        return self._timer
+        if self._notification_channel_id is not None:
+            unregister_notification_channel = hudiy_api.UnregisterNotificationChannel(
+            )
+            unregister_notification_channel.id = self._notification_channel_id
+            client.send(hudiy_api.MESSAGE_UNREGISTER_NOTIFICATION_CHANNEL, 0,
+                        unregister_notification_channel.SerializeToString())
+            self._notification_channel_id = None
 
 
 def main():
@@ -66,26 +73,6 @@ def main():
     event_handler = EventHandler()
     client.set_event_handler(event_handler)
     client.connect('127.0.0.1', 44405)
-
-    active = True
-    while active:
-        try:
-            active = client.wait_for_message()
-        except KeyboardInterrupt:
-            break
-
-    if event_handler.get_timer() is not None:
-        event_handler.get_timer().cancel()
-
-    if event_handler.get_notification_channel_id() is not None:
-        unregister_notification_channel = hudiy_api.UnregisterNotificationChannel(
-        )
-        unregister_notification_channel.id = event_handler.get_notification_channel_id(
-        )
-        client.send(hudiy_api.MESSAGE_UNREGISTER_NOTIFICATION_CHANNEL, 0,
-                    unregister_notification_channel.SerializeToString())
-
-    client.disconnect()
 
 
 if __name__ == "__main__":

@@ -10,9 +10,14 @@
             justify-content: center;
             align-items: center;
             height: 100vh;
-            gap: 20px;
             background-color: transparent;
             margin: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            gap: 20px;
         }
 
         .square {
@@ -25,9 +30,6 @@
 
         .edge-highlight {
             position: absolute;
-            top: 0;
-            width: 10px;
-            height: 100%;
             background-color: red;
             opacity: 0;
             pointer-events: none;
@@ -35,11 +37,31 @@
         }
 
         .left-edge {
+            top: 0;
             left: 0;
+            width: 10px;
+            height: 100%;
         }
 
         .right-edge {
+            top: 0;
             right: 0;
+            width: 10px;
+            height: 100%;
+        }
+
+        .top-edge {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+        }
+
+        .bottom-edge {
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
         }
     </style>
 </head>
@@ -47,17 +69,37 @@
 <body>
     <div id="leftEdge" class="edge-highlight left-edge"></div>
     <div id="rightEdge" class="edge-highlight right-edge"></div>
-    <div id="square0" class="square"></div>
-    <div id="square1" class="square"></div>
-    <div id="square2" class="square"></div>
-    <div id="square3" class="square"></div>
+    <div id="topEdge" class="edge-highlight top-edge"></div>
+    <div id="bottomEdge" class="edge-highlight bottom-edge"></div>
+    <div class="grid">
+        <div id="square0" class="square"></div>
+        <div id="square1" class="square"></div>
+        <div id="square2" class="square"></div>
+        <div id="square3" class="square"></div>
+        <div id="square4" class="square"></div>
+        <div id="square5" class="square"></div>
+        <div id="square6" class="square"></div>
+        <div id="square7" class="square"></div>
+    </div>
 
     <script>
         hudiy = {}
+        const columns = 4;
+        const rows = 2;
+        const totalSquares = columns * rows;
         let highlightedIndex = 0;
 
+        function flashEdge(edgeId) {
+            const edge = document.getElementById(edgeId);
+            edge.style.opacity = '1';
+
+            setTimeout(() => {
+                edge.style.opacity = '0';
+            }, 100);
+        }
+
         function updateColors() {
-            for (let i = 0; i < 4; i++) {
+            for (let i = 0; i < totalSquares; i++) {
                 const square = document.getElementById(`square${i}`);
                 square.style.backgroundColor = hudiy.colorScheme.surfaceContainer;
 
@@ -68,11 +110,10 @@
                 }
             }
 
-            const rightEdge = document.getElementById("rightEdge");
-            rightEdge.style.backgroundColor = hudiy.colorScheme.outline;
-
-            const leftEdge = document.getElementById("leftEdge");
-            leftEdge.style.backgroundColor = hudiy.colorScheme.outline;
+            document.getElementById("rightEdge").style.backgroundColor = hudiy.colorScheme.outline;
+            document.getElementById("leftEdge").style.backgroundColor = hudiy.colorScheme.outline;
+            document.getElementById("topEdge").style.backgroundColor = hudiy.colorScheme.outline;
+            document.getElementById("bottomEdge").style.backgroundColor = hudiy.colorScheme.outline;
         }
 
         hudiy.onInputFocusChanged = function () {
@@ -89,7 +130,7 @@
                 return true;
             }
 
-            if (highlightedIndex < 3) {
+            if (highlightedIndex < totalSquares - 1) {
                 ++highlightedIndex;
                 updateColors();
                 return true;
@@ -130,21 +171,41 @@
         }
 
         hudiy.onGoLeft = function () {
-            const edge = document.getElementById("leftEdge");
-            edge.style.opacity = '1';
-
-            setTimeout(() => {
-                edge.style.opacity = '0';
-            }, 100);
+            flashEdge("leftEdge");
         }
 
         hudiy.onGoRight = function () {
-            const edge = document.getElementById("rightEdge");
-            edge.style.opacity = '1';
+            flashEdge("rightEdge");
+        }
 
-            setTimeout(() => {
-                edge.style.opacity = '0';
-            }, 100);
+        hudiy.onGoUp = function () {
+            if (!hudiy.inputFocus || !hudiy.activated) {
+                return false;
+            }
+
+            if (highlightedIndex >= columns) {
+                highlightedIndex -= columns;
+                updateColors();
+                return true;
+            }
+
+            flashEdge("topEdge");
+            return false;
+        }
+
+        hudiy.onGoDown = function () {
+            if (!hudiy.inputFocus || !hudiy.activated) {
+                return false;
+            }
+
+            if (highlightedIndex < totalSquares - columns) {
+                highlightedIndex += columns;
+                updateColors();
+                return true;
+            }
+
+            flashEdge("bottomEdge");
+            return false;
         }
 
         hudiy.onGoBack = function () {

@@ -102,7 +102,7 @@
             pid: "010D",
             minVal: 0,
             maxVal: 255,
-            interval: 5000,
+            interval: 250,
             segments: 24
         };
 
@@ -208,20 +208,34 @@
             }
         }
 
+        let failedAttempts = 0;
+        const maxErrors = 3;
+
         async function init() {
             updateLoop();
-            setInterval(updateLoop, CONFIG.interval);
         }
 
         async function updateLoop() {
-            const data = await fetchData('value');
-            if (!data || !data.value) return;
-
-            const val = parsePidValue(data.value);
-            els.value.innerText = Math.round(val);
-            state.currentValue = val;
-
-            drawChart();
+            try {
+                const data = await fetchData('value');
+                const val = data && data.value ? parsePidValue(data.value) : null;
+                if (val === null || Number.isNaN(val)) {
+                    failedAttempts++;
+                    if (failedAttempts >= maxErrors) {
+                        els.value.innerText = "--";
+                        state.currentValue = CONFIG.minVal;
+                        drawChart();
+                    }
+                } else {
+                    failedAttempts = 0;
+                    els.value.innerText = Math.round(val);
+                    state.currentValue = val;
+                    drawChart();
+                }
+            } finally {
+                const delay = failedAttempts > 0 ? Math.max(CONFIG.interval, 1000) : CONFIG.interval;
+                setTimeout(updateLoop, delay);
+            }
         }
 
         window.addEventListener('resize', () => drawChart());

@@ -36,8 +36,10 @@ class EventHandler(ClientEventHandler):
                                       [client])
         self._timer.start()
 
-    def get_timer(self):
-        return self._timer
+    def on_disconnected(self, client):
+        if self._timer is not None:
+            self._timer.cancel()
+            self._timer = None
 
 
 def main():
@@ -45,18 +47,6 @@ def main():
     event_handler = EventHandler()
     client.set_event_handler(event_handler)
     client.connect('127.0.0.1', 44405)
-
-    active = True
-    while active:
-        try:
-            active = client.wait_for_message()
-        except KeyboardInterrupt:
-            break
-
-    if event_handler.get_timer() is not None:
-        event_handler.get_timer().cancel()
-
-    client.disconnect()
 
 
 if __name__ == "__main__":

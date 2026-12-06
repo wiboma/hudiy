@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, height=480, initial-scale=1.0" />
+  <title></title>
+  <style>
+    @font-face {
+      font-family: 'Exo 2';
+      src: url('assets/Exo2-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Exo 2';
+      src: url('assets/Exo2-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 1280px;
+      height: 480px;
+      overflow: hidden;
+      background: transparent;
+      color: #ffffff;
+      font-family: 'Exo 2', system-ui, -apple-system, sans-serif;
+    }
+
+    .cockpit-shell {
+      position: relative;
+      width: 1280px;
+      height: 480px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .cockpit-shell canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1280px;
+      height: 480px;
+      display: block;
+    }
+
+    #staticCanvas { z-index: 1; }
+    #dynamicCanvas { z-index: 2; }
+  </style>
+</head>
+<body>
+  <div class="cockpit-shell">
+    <canvas id="staticCanvas"></canvas>
+    <canvas id="dynamicCanvas"></canvas>
+  </div>
+
+  <script>
+    const W = 1280;
+    const H = 480;
+
+    const staticCanvas = document.getElementById("staticCanvas");
+    const dynamicCanvas = document.getElementById("dynamicCanvas");
+    let staticCtx;
+    let dynamicCtx;
+
+    function setupCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return ctx;
+    }
+
+    const leftCurveSegments = [
+      [{ x: 222, y: 458 }, { x: 148, y: 458 }, { x: 112, y: 420 }, { x: 64, y: 330 }],
+      [{ x: 64, y: 330 }, { x: 32, y: 268 }, { x: 10, y: 236 }, { x: 22, y: 196 }],
+      [{ x: 22, y: 196 }, { x: 40, y: 142 }, { x: 110, y: 88 }, { x: 186, y: 54 }],
+      [{ x: 186, y: 54 }, { x: 252, y: 26 }, { x: 326, y: 20 }, { x: 394, y: 18 }]
+    ];
+
+    function evalCubic(p0, p1, p2, p3, t) {
+      const mt = 1 - t;
+      const mt2 = mt * mt;
+      const t2 = t * t;
+      return {
+        x: mt2 * mt * p0.x + 3 * mt2 * t * p1.x + 3 * mt * t2 * p2.x + t2 * t * p3.x,
+        y: mt2 * mt * p0.y + 3 * mt2 * t * p1.y + 3 * mt * t2 * p2.y + t2 * t * p3.y
+      };
+    }
+
+    function evalCubicDeriv(p0, p1, p2, p3, t) {
+      const mt = 1 - t;
+      return {
+        x: 3 * mt * mt * (p1.x - p0.x) + 6 * mt * t * (p2.x - p1.x) + 3 * t * t * (p3.x - p2.x),
+        y: 3 * mt * mt * (p1.y - p0.y) + 6 * mt * t * (p2.y - p1.y) + 3 * t * t * (p3.y - p2.y)
+      };
+    }
+
+    function buildPathTable(segments, mirrorX) {
+      const raw = [];
+      const stepsPerSeg = 120;
+
+      for (let s = 0; s < segments.length; s++) {
+        const [p0, p1, p2, p3] = segments[s];
+        const startStep = s === 0 ? 0 : 1;
+        for (let i = startStep; i <= stepsPerSeg; i++) {
+          const t = i / stepsPerSeg;
+          const pt = evalCubic(p0, p1, p2, p3, t);
+          const d = evalCubicDeriv(p0, p1, p2, p3, t);
+          const len = Math.hypot(d.x, d.y) || 1;
+          const tx = d.x / len;
+          const ty = d.y / len;
+          let nx = -ty;
+          let ny = tx;
+          let x = pt.x;
+          let y = pt.y;
+
+          if (mirrorX) {
+            x = W - x;
+            nx = -nx;
+          }
+
+          raw.push({ x, y, nx, ny, dist: 0 });
+        }
+      }
+
+      let total = 0;
+      for (let i = 1; i < raw.length; i++) {
+        total += Math.hypot(raw[i].x - raw[i - 1].x, raw[i].y - raw[i - 1].y);
+        raw[i].dist = total;
+      }
+      for (let i = 0; i < raw.length; i++) {
+        raw[i].u = raw[i].dist / total;
+      }
+
+      return { points: raw, totalLength: total };
+    }
+
+    function sampleTable(table, u) {
+      const clamped = Math.max(0, Math.min(1, u));
+      const pts = table.points;
+      let lo = 0;
+      let hi = pts.length - 1;
+      while (lo < hi - 1) {
+        const mid = (lo + hi) >> 1;
+        if (pts[mid].u < clamped) lo = mid;
+        else hi = mid;
+      }
+      const a = pts[lo];
+      const b = pts[hi];
+      const span = b.u - a.u || 1;
+      const f = (clamped - a.u) / span;
+      const nx = a.nx + (b.nx - a.nx) * f;
+      const ny = a.ny + (b.ny - a.ny) * f;
+      const nLen = Math.hypot(nx, ny) || 1;
+      return {
+        x: a.x + (b.x - a.x) * f,
+        y: a.y + (b.y - a.y) * f,
+        nx: nx / nLen,
+        ny: ny / nLen
+      };
+    }
+
+    const leftTable = buildPathTable(leftCurveSegments, false);
+    const rightTable = buildPathTable(leftCurveSegments, true);
+
+    const speedLabels = [0, 20, 40, 60, 100, 140, 200, 260];
+    const speedStops = speedLabels.map((v, idx) => ({
+      v,
+      u: idx / (speedLabels.length - 1)
+    }));
+
+    function speedToU(kmh) {
+      const v = Math.max(0, Math.min(260, kmh));
+      for (let i = 1; i < speedStops.length; i++) {
+        if (v <= speedStops[i].v) {
+          const a = speedStops[i - 1];
+          const b = speedStops[i];
+          return a.u + ((v - a.v) / (b.v - a.v)) * (b.u - a.u);
+        }
+      }
+      return 1;
+    }
+
+    function rpmToU(rpm) {
+      return Math.max(0, Math.min(8000, rpm)) / 8000;
+    }
+
+    function strokeOffsetCurve(ctx, table, uStart, uEnd, offset) {
+      const steps = Math.max(2, Math.round((uEnd - uStart) * 180));
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = uStart + ((uEnd - uStart) * i) / steps;
+        const p = sampleTable(table, u);
+        const px = p.x + p.nx * offset;
+        const py = p.y + p.ny * offset;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    function traceInnerEdge(ctx, mirrorX, reverse, offsetX = 0) {
+      const mx = x => (mirrorX ? W - (x + offsetX) : (x + offsetX));
+      if (!reverse) {
+        ctx.lineTo(mx(424), 42);
+        ctx.lineTo(mx(424), 70);
+        ctx.quadraticCurveTo(mx(424), 98, mx(402), 120);
+        ctx.lineTo(mx(332), 186);
+        ctx.quadraticCurveTo(mx(310), 208, mx(310), 240);
+        ctx.quadraticCurveTo(mx(310), 272, mx(330), 298);
+        ctx.lineTo(mx(404), 406);
+        ctx.quadraticCurveTo(mx(420), 428, mx(424), 434);
+      } else {
+        ctx.lineTo(mx(424), 434);
+        ctx.quadraticCurveTo(mx(420), 428, mx(404), 406);
+        ctx.lineTo(mx(330), 298);
+        ctx.quadraticCurveTo(mx(310), 272, mx(310), 240);
+        ctx.quadraticCurveTo(mx(310), 208, mx(332), 186);
+        ctx.lineTo(mx(402), 120);
+        ctx.quadraticCurveTo(mx(424), 98, mx(424), 70);
+        ctx.lineTo(mx(424), 42);
+      }
+    }
+
+    function defineGaugeClipPath(ctx, table, mirrorX) {
+      const pts = table.points;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) {
+        ctx.lineTo(pts[i].x, pts[i].y);
+      }
+      const mx = x => (mirrorX ? W - x : x);
+      ctx.lineTo(mx(424), 18);
+      traceInnerEdge(ctx, mirrorX, false, 0);
+      ctx.lineTo(mx(424), 458);
+      ctx.closePath();
+    }
+
+    function traceMapWindow(ctx) {
+      ctx.beginPath();
+      ctx.moveTo(424, 42);
+      ctx.lineTo(W - 424, 42);
+      traceInnerEdge(ctx, true, false, 0);
+      ctx.lineTo(424, 434);
+      traceInnerEdge(ctx, false, true, 0);
+      ctx.closePath();
+    }
+
+    function drawStaticBackground(ctx) {
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.fillStyle = "#000000";
+      ctx.beginPath();
+      ctx.rect(0, 0, W, H);
+      ctx.moveTo(424, 42);
+      ctx.lineTo(W - 424, 42);
+      traceInnerEdge(ctx, true, false, 0);
+      ctx.lineTo(424, 434);
+      traceInnerEdge(ctx, false, true, 0);
+      ctx.closePath();
+      ctx.fill("evenodd");
+      ctx.restore();
+
+      ctx.save();
+      traceMapWindow(ctx);
+      ctx.clip();
+
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 12;
+      ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
+      ctx.shadowBlur = 22;
+
+      ctx.shadowOffsetX = 14;
+      ctx.shadowOffsetY = 0;
+      ctx.beginPath();
+      ctx.moveTo(412, 30);
+      traceInnerEdge(ctx, false, false, -12);
+      ctx.lineTo(412, 446);
+      ctx.stroke();
+
+      ctx.shadowOffsetX = -14;
+      ctx.shadowOffsetY = 0;
+      ctx.beginPath();
+      ctx.moveTo(W - 412, 30);
+      traceInnerEdge(ctx, true, false, -12);
+      ctx.lineTo(W - 412, 446);
+      ctx.stroke();
+      ctx.restore();
+
+      drawGaugeShell(ctx, leftTable, false);
+      drawGaugeShell(ctx, rightTable, true);
+
+      drawSpeedScale(ctx);
+      drawRpmScale(ctx);
+
+      ctx.save();
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+
+      const leftBrkGrad = ctx.createLinearGradient(222, 0, 416, 0);
+      leftBrkGrad.addColorStop(0.0, "rgba(195, 145, 110, 0.7)");
+      leftBrkGrad.addColorStop(0.75, "rgba(230, 185, 150, 0.75)");
+      leftBrkGrad.addColorStop(1.0, "rgba(195, 145, 110, 0.25)");
+      ctx.strokeStyle = leftBrkGrad;
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(222, 459.5);
+      ctx.lineTo(404, 459.5);
+      ctx.lineTo(416, 447.5);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(255, 230, 205, 0.65)";
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(222, 461.2);
+      ctx.lineTo(405, 461.2);
+      ctx.lineTo(417, 449.2);
+      ctx.stroke();
+
+      const rightBrkGrad = ctx.createLinearGradient(W - 222, 0, W - 416, 0);
+      rightBrkGrad.addColorStop(0.0, "rgba(195, 145, 110, 0.7)");
+      rightBrkGrad.addColorStop(0.75, "rgba(230, 185, 150, 0.75)");
+      rightBrkGrad.addColorStop(1.0, "rgba(195, 145, 110, 0.25)");
+      ctx.strokeStyle = rightBrkGrad;
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(W - 222, 459.5);
+      ctx.lineTo(W - 404, 459.5);
+      ctx.lineTo(W - 416, 447.5);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(255, 230, 205, 0.65)";
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(W - 222, 461.2);
+      ctx.lineTo(W - 405, 461.2);
+      ctx.lineTo(W - 417, 449.2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawGaugeShell(ctx, table, mirrorX) {
+      ctx.save();
+      defineGaugeClipPath(ctx, table, mirrorX);
+      ctx.clip();
+
+      const gx = mirrorX ? W - 140 : 140;
+      const grad = ctx.createRadialGradient(gx, 236, 20, gx, 236, 310);
+      grad.addColorStop(0, "#261104");
+      grad.addColorStop(0.65, "#120802");
+      grad.addColorStop(1, "#050201");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      const edgeGrad = ctx.createLinearGradient(
+        mirrorX ? W - 424 : 424, 0,
+        mirrorX ? W - 280 : 280, 0
+      );
+      edgeGrad.addColorStop(0, "rgba(0, 0, 0, 0.85)");
+      edgeGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = edgeGrad;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      const rimGrad = ctx.createLinearGradient(0, 18, 0, 458);
+      rimGrad.addColorStop(0.0, "rgba(215, 175, 145, 0.75)");
+      rimGrad.addColorStop(0.25, "rgba(250, 228, 208, 0.95)");
+      rimGrad.addColorStop(0.5, "rgba(255, 245, 235, 1.0)");
+      rimGrad.addColorStop(0.75, "rgba(225, 185, 155, 0.85)");
+      rimGrad.addColorStop(1.0, "rgba(195, 145, 110, 0.7)");
+
+      ctx.strokeStyle = rimGrad;
+      ctx.lineWidth = 4.5;
+      strokeOffsetCurve(ctx, table, 0.0, 1.0, -1.5);
+
+      ctx.strokeStyle = "rgba(14, 5, 1, 0.92)";
+      ctx.lineWidth = 3.2;
+      strokeOffsetCurve(ctx, table, 0.0, 1.0, 2.5);
+
+      ctx.save();
+      ctx.shadowColor = "rgba(255, 95, 0, 0.45)";
+      ctx.shadowBlur = 8;
+      ctx.strokeStyle = "rgba(255, 112, 18, 0.6)";
+      ctx.lineWidth = 2.4;
+      strokeOffsetCurve(ctx, table, 0.0, 1.0, 6.5);
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(255, 240, 225, 0.75)";
+      ctx.lineWidth = 1.0;
+      strokeOffsetCurve(ctx, table, 0.0, 1.0, -3.2);
+
+      ctx.strokeStyle = "rgba(255, 135, 55, 0.2)";
+      ctx.lineWidth = 1;
+      strokeOffsetCurve(ctx, table, 0.0, 1.0, 24);
+      ctx.restore();
+    }
+
+    function drawSpeedScale(ctx) {
+      ctx.save();
+      const intervals = speedLabels.length - 1;
+      const subSteps = 4;
+      const totalTicks = intervals * subSteps;
+
+      for (let i = 0; i <= totalTicks; i++) {
+        const u = i / totalTicks;
+        const p = sampleTable(leftTable, u);
+        const isMajor = i % subSteps === 0;
+        const isMid = i % subSteps === 2;
+        const len = isMajor ? 14 : (isMid ? 10 : 6);
+
+        ctx.beginPath();
+        ctx.moveTo(p.x + p.nx * 3, p.y + p.ny * 3);
+        ctx.lineTo(p.x + p.nx * (3 + len), p.y + p.ny * (3 + len));
+        ctx.strokeStyle = isMajor ? "rgba(255, 228, 200, 0.92)" : "rgba(255, 145, 70, 0.45)";
+        ctx.lineWidth = isMajor ? 2 : 1.1;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#ffebd6";
+      ctx.font = "600 22px 'Exo 2', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let idx = 0; idx < speedLabels.length; idx++) {
+        const val = speedLabels[idx];
+        const u = idx / intervals;
+        const p = sampleTable(leftTable, u);
+        const dist = val >= 100 ? 40 : 36;
+        const lx = p.x + p.nx * dist;
+        const ly = p.y + p.ny * dist;
+        ctx.fillText(String(val), lx, ly);
+      }
+
+      ctx.fillStyle = "rgba(255, 155, 85, 0.8)";
+      ctx.font = "600 15px 'Exo 2', sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("km/h", 248, 424);
+      ctx.restore();
+    }
+
+    function drawRpmScale(ctx) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(185, 24, 16, 0.92)";
+      ctx.lineWidth = 4;
+      strokeOffsetCurve(ctx, rightTable, rpmToU(6500), 1.0, 4);
+
+      for (let r = 0; r <= 8000; r += 250) {
+        const u = rpmToU(r);
+        const p = sampleTable(rightTable, u);
+        const isMajor = r % 1000 === 0;
+        const isHalf = r % 500 === 0;
+        const isRed = r >= 6500;
+        const len = isMajor ? 14 : (isHalf ? 9 : 6);
+
+        ctx.beginPath();
+        ctx.moveTo(p.x + p.nx * 3, p.y + p.ny * 3);
+        ctx.lineTo(p.x + p.nx * (3 + len), p.y + p.ny * (3 + len));
+        ctx.strokeStyle = isRed
+          ? "rgba(200, 32, 22, 0.92)"
+          : (isMajor ? "rgba(255, 228, 200, 0.92)" : "rgba(255, 145, 70, 0.45)");
+        ctx.lineWidth = isMajor ? 2 : 1.1;
+        ctx.stroke();
+      }
+
+      ctx.font = "600 22px 'Exo 2', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i <= 8; i++) {
+        const u = rpmToU(i * 1000);
+        const p = sampleTable(rightTable, u);
+        const lx = p.x + p.nx * 36;
+        const ly = p.y + p.ny * 36;
+        ctx.fillStyle = i >= 7 ? "#c82418" : "#ffebd6";
+        ctx.fillText(String(i), lx, ly);
+      }
+
+      ctx.fillStyle = "rgba(255, 155, 85, 0.8)";
+      ctx.font = "600 14px 'Exo 2', sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText("x1000/min", W - 248, 424);
+      ctx.restore();
+    }
+
+    function drawDynamicGauge(ctx, table, u, mirrorX, accentColor, glowColor) {
+      if (u <= 0.002) {
+        return;
+      }
+
+      const p = sampleTable(table, u);
+
+      const pivotX = mirrorX ? W - 265 : 265;
+      const pivotY = 250;
+      const dx = pivotX - p.x;
+      const dy = pivotY - p.y;
+      const dLen = Math.hypot(dx, dy) || 1;
+      const dirX = dx / dLen;
+      const dirY = dy / dLen;
+
+      ctx.save();
+      defineGaugeClipPath(ctx, table, mirrorX);
+      ctx.clip();
+
+      const glowX = p.x + dirX * 36;
+      const glowY = p.y + dirY * 36;
+      const glow = ctx.createRadialGradient(glowX, glowY, 4, glowX, glowY, 110);
+      glow.addColorStop(0.0, glowColor.replace("0.6", "0.32"));
+      glow.addColorStop(0.5, glowColor.replace("0.6", "0.10"));
+      glow.addColorStop(1.0, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+
+      ctx.save();
+      ctx.shadowColor = accentColor;
+      ctx.shadowBlur = 12;
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = "round";
+      strokeOffsetCurve(ctx, table, 0, u, 6.5);
+
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(255, 225, 185, 0.85)";
+      ctx.lineWidth = 1.6;
+      strokeOffsetCurve(ctx, table, 0, u, 6.5);
+      ctx.restore();
+    }
+
+    let currentRpm = 0;
+    let targetRpm = 0;
+    let currentSpeed = 0;
+    let targetSpeed = 0;
+    let currentGear = "P";
+    let animating = false;
+
+    function renderDynamic() {
+      dynamicCtx.clearRect(0, 0, W, H);
+
+      const speedU = speedToU(currentSpeed);
+      const rpmU = rpmToU(currentRpm);
+      const isRedline = currentRpm >= 6500;
+
+      drawDynamicGauge(
+        dynamicCtx,
+        leftTable,
+        speedU,
+        false,
+        "#ff6200",
+        "rgba(255, 98, 0, 0.6)"
+      );
+
+      drawDynamicGauge(
+        dynamicCtx,
+        rightTable,
+        rpmU,
+        true,
+        isRedline ? "#cc2216" : "#ff6200",
+        isRedline ? "rgba(204, 34, 22, 0.6)" : "rgba(255, 98, 0, 0.6)"
+      );
+
+      dynamicCtx.save();
+      dynamicCtx.fillStyle = "#fff4e8";
+      dynamicCtx.font = "700 60px 'Exo 2', sans-serif";
+      dynamicCtx.textAlign = "center";
+      dynamicCtx.textBaseline = "middle";
+      dynamicCtx.fillText(String(Math.round(currentSpeed)), 208, 228);
+
+      dynamicCtx.fillStyle = "rgba(255, 155, 85, 0.85)";
+      dynamicCtx.font = "600 18px 'Exo 2', sans-serif";
+      dynamicCtx.fillText("km/h", 208, 268);
+
+      dynamicCtx.fillStyle = "#fff4e8";
+      dynamicCtx.font = "700 60px 'Exo 2', sans-serif";
+      dynamicCtx.textAlign = "center";
+      dynamicCtx.textBaseline = "middle";
+      dynamicCtx.fillText(currentGear, W - 208, 240);
+      dynamicCtx.restore();
+    }
+
+    function animate() {
+      if (!animating) return;
+
+      let stillMoving = false;
+
+      if (Math.abs(targetRpm - currentRpm) < 10) {
+        currentRpm = targetRpm;
+      } else {
+        currentRpm += (targetRpm - currentRpm) * 0.16;
+        stillMoving = true;
+      }
+
+      if (Math.abs(targetSpeed - currentSpeed) < 0.3) {
+        currentSpeed = targetSpeed;
+      } else {
+        currentSpeed += (targetSpeed - currentSpeed) * 0.22;
+        stillMoving = true;
+      }
+
+      renderDynamic();
+
+      if (stillMoving) {
+        requestAnimationFrame(animate);
+      } else {
+        animating = false;
+      }
+    }
+
+    function startAnimation() {
+      if (!animating) {
+        animating = true;
+        requestAnimationFrame(animate);
+      }
+    }
+
+    window.cockpit = {
+      setRpm(rpm) {
+        targetRpm = Math.max(0, Math.min(8000, rpm));
+        startAnimation();
+      },
+      setSpeed(kmh) {
+        targetSpeed = Math.max(0, Math.min(260, kmh));
+        startAnimation();
+      },
+      setGear(gear) {
+        currentGear = String(gear);
+        renderDynamic();
+      }
+    };
+
+    async function waitForFonts() {
+      if (document.fonts?.load) {
+        await Promise.all([
+          document.fonts.load("600 22px 'Exo 2'"),
+          document.fonts.load("700 58px 'Exo 2'")
+        ]);
+        await document.fonts.ready;
+      } else {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+    }
+
+    (async () => {
+      await waitForFonts();
+      staticCtx = setupCanvas(staticCanvas);
+      dynamicCtx = setupCanvas(dynamicCanvas);
+      drawStaticBackground(staticCtx);
+      renderDynamic();
+    })();
+  </script>
+</body>
+</html>
